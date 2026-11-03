@@ -109,9 +109,15 @@ export function SiteFooter() {
       </div>
 
       <div className="wrap">
-        <div className="flex flex-col gap-3 border-t border-line py-6 text-xs text-fg-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 border-t border-line py-6 text-xs text-fg-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} Snowlawna. All rights reserved.</p>
           <p className="font-mono tracking-wide">Built for northern winters and long mowing seasons.</p>
+          <p className="whitespace-nowrap">
+            Designed &amp; built by{" "}
+            <a href="https://fluidityai.com/" className="underline underline-offset-4 transition-colors hover:text-spruce">
+              FluidityAI
+            </a>
+          </p>
         </div>
       </div>
 
