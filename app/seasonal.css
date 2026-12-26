@@ -32,8 +32,8 @@
 .signature, .action, .menu-trigger, .mast-actions, .mast-links, .explore, .hero-actions,
 .hero-bottom, .weather-controls, .seasons, .seasons button, .pause-scene, .season-kicker,
 .theme-button, .credits, .to-top {display:inline-flex; align-items:center}
-.signature {justify-self:start; color:var(--paper); font-weight:710; font-size:1.55rem; line-height:1; font-stretch:99%}
-.signature svg {width:2.15em; margin-inline:-.44em -.12em}
+.signature {justify-self:start; color:var(--paper); width:12.5rem; max-width:100%; flex-shrink:1}
+.signature svg {display:block; width:100%; height:auto; overflow:visible}
 @media (prefers-reduced-motion:no-preference) {
   /* The header draws on load, the footer on its first appearance. */
   :is(.mast,[data-revealed]) .signature :is(.trace-snow,.trace-ice) {
@@ -42,9 +42,9 @@
   :is(.mast,[data-revealed]) .signature .trace-ice {animation-delay:.42s}
   :is(.mast,[data-revealed]) .signature .trace-finish {animation:signature-open 1.15s step-end both}
   :is(.mast,[data-revealed]) .signature .lawn-blade {
-    transform-origin:16px 51px; animation:signature-grow .56s cubic-bezier(.18,.78,.26,1) .94s both;
+    transform-origin:53px 409px; animation:signature-grow .56s cubic-bezier(.18,.78,.26,1) .94s both;
   }
-  :is(.mast,[data-revealed]) .signature>span {animation:signature-name .72s var(--ease-out-quint) .32s backwards}
+  :is(.mast,[data-revealed]) .signature .signature-name {animation:signature-name .72s var(--ease-out-quint) .32s backwards}
   :is(.mast,[data-revealed]) .signature .snow-spray {animation:signature-snow .65s ease-out .26s}
   .signature:is(:hover,:focus-visible) .snow-ridge {animation:signature-lift .62s var(--ease-out-quint)}
   .signature:is(:hover,:focus-visible) .ice-sweep {animation:signature-lift .62s var(--ease-out-quint); --switch-direction:-1}
@@ -57,22 +57,22 @@
     64% {transform:scale(1.12,1.06)}
     100% {transform:scale(1)}
   }
-  @keyframes signature-name {from {opacity:0; transform:translateX(-.42em)}}
+  @keyframes signature-name {from {opacity:0; transform:translateX(-68px)}}
   @keyframes signature-snow {
     0%,100% {opacity:0}
-    0% {transform:translate(7px,6px)}
+    0% {transform:translate(52px,45px)}
     24% {opacity:1}
-    100% {transform:translate(-6px,-5px)}
+    100% {transform:translate(-38px,-32px)}
   }
   @keyframes signature-lift {
     0%,100% {transform:none}
-    36% {transform:translate(calc(5px * var(--switch-direction,1)),calc(-5px * var(--switch-direction,1)))}
+    36% {transform:translate(calc(23px * var(--switch-direction,1)),calc(-23px * var(--switch-direction,1)))}
   }
   @keyframes signature-flurry {
     0%,100% {opacity:0}
-    0% {transform:translate(4px,4px)}
+    0% {transform:translate(34px,34px)}
     32% {opacity:1}
-    100% {transform:translate(-8px,-8px)}
+    100% {transform:translate(-50px,-48px)}
   }
 }
 .mast {position:fixed; inset:0 0 auto; color:var(--paper); z-index:50; border-bottom:1px solid rgb(255 255 255 / 13%);}
@@ -231,7 +231,7 @@
   :root {--mast-height:4.3rem; --side:5.6%; --space:4.5rem}
   .mast-actions {gap:.75rem}
   .mast-row {gap:.4rem}
-  .signature {font-size:1.27rem}
+  .signature {width:9.25rem}
   .mast-demo {min-height:2.2rem; font-size:.8rem; gap:.23rem; padding-inline:.85rem}
   .mast-demo svg {width:14px}
   .hero-inner {padding-block:calc(var(--mast-height) + 2.65rem) 23rem}
@@ -252,7 +252,7 @@
 @media (max-width:27.4rem) {.hero-copy h1 {font-size:3.2rem}}
 @media (max-width:23.7rem) {
   .mast-demo svg {display:none}
-  .signature {font-size:1.14rem}
+  .signature {width:8.375rem}
   .hero-copy h1 {font-size:2.9rem}
   .hero-actions .action {font-size:.86rem; padding-inline:.95rem; gap:.44rem}
   .hero-inner {padding-block:calc(var(--mast-height) + 2.15rem) 20rem}
@@ -374,7 +374,7 @@ html:has(.brand-example[open]) {overflow:hidden}
 .invitation>div>p:not(.section-tag) {color:var(--paper); max-width:25rem; margin-bottom:1.2rem}
 .outro {background:var(--deep); color:var(--muted-ice); font-size:.97rem}
 .outro-top {display:grid; grid-template-columns:1.6fr 1fr 1.2fr 1fr 1fr auto; gap:2rem; padding-block:5rem}
-.outro-brand {margin-top:-.75rem}
+.outro-brand {margin-top:-.45rem}
 .outro-brand p {max-width:15rem; margin-top:.75rem}
 .outro nav {display:flex; flex-direction:column; align-items:start; gap:.6rem}
 .outro h2 {color:var(--paper); font-size:1.05rem; font-weight:570; margin-bottom:.5rem}

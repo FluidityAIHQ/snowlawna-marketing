@@ -81,7 +81,7 @@ function Sidebar({ active }: { active: NavKey }) {
       <div className="flex items-center gap-2.5 rounded-lg px-2 py-1.5">
         <Mark className="size-7" />
         <div className="min-w-0">
-          <p className="truncate text-[13px] leading-tight font-semibold text-snow">Snowlawna Demo</p>
+          <p className="truncate text-[13px] leading-tight font-semibold text-snow">SnowLawna Demo</p>
           <p className="text-[11px] leading-tight text-fg-3">Ottawa, ON</p>
         </div>
       </div>

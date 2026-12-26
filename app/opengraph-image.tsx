@@ -1,17 +1,18 @@
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
-import { markSvg, toDataUri } from "@/lib/og-art";
+import { toDataUri } from "@/lib/og-art";
 
-export const alt = "Snowlawna — Two seasons. One operation. Snow and lawn software.";
+export const alt = "SnowLawna — Two seasons. One operation. Snow and lawn software.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpengraphImage() {
-  const [bold, medium, winter] = await Promise.all([
+  const [bold, medium, winter, wordmark] = await Promise.all([
     readFile(join(process.cwd(), "assets/fonts/Archivo-SemiExpanded-Bold.ttf")),
     readFile(join(process.cwd(), "assets/fonts/Archivo-Medium.ttf")),
     readFile(join(process.cwd(), "assets/winter-share.jpg")),
+    readFile(join(process.cwd(), "public/brand/snowlawna-wordmark.svg"), "utf8"),
   ]);
 
   return new ImageResponse(
@@ -20,10 +21,7 @@ export default async function OpengraphImage() {
         {/* Satori draws images directly from embedded bytes. */}
         <img alt="" src={"data:image/jpeg;base64," + winter.toString("base64")} width={1355} height={630} style={{ position: "absolute", left: -42, top: 0 }} />
         <div style={{ display: "flex", flexDirection: "column", width: "100%", padding: "48px 60px", backgroundImage: "linear-gradient(90deg, rgba(4,17,28,.58), rgba(4,17,28,0))" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 30, fontWeight: 700, marginLeft: -13 }}>
-            <img alt="" src={toDataUri(markSvg("none", "none"))} width={64} height={64} />
-            Snowlawna
-          </div>
+          <img alt="SnowLawna" src={toDataUri(wordmark)} width={264} height={50} />
           <div style={{ display: "flex", flexDirection: "column", marginTop: 115, fontSize: 64, fontWeight: 700, lineHeight: 1.03 }}>
             <div>Two seasons.</div>
             <div style={{ color: "#a6e4ff" }}>One operation.</div>

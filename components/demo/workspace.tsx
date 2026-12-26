@@ -125,7 +125,7 @@ export function Workspace({ active, visited, onSwitch, onInteract }: Props) {
               aria-label={snow ? "Switch to lawn season" : "Switch to snow season"}
               title={snow ? "Switch to lawn season" : "Switch to snow season"}>
               <Mark className="demo-mark" />
-              <span><strong>Snowlawna</strong><small>{snow ? <Snowflake size={13}/> : <Leaf size={13}/>}
+              <span><strong>SnowLawna</strong><small>{snow ? <Snowflake size={13}/> : <Leaf size={13}/>}
                 {snow ? "Snow season" : "Lawn season"}</small></span>
               <ChevronsUpDown size={14} />
             </button>

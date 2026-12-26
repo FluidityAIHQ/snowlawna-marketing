@@ -10,7 +10,7 @@ import { sampleQuote } from "@/lib/sample-quote";
 const TENANTS = [
   {
     id: "snowlawna",
-    name: "Snowlawna",
+    name: "SnowLawna",
     tagline: "Two seasons. One operation.",
     logo: Mark,
     primary: "#14633a",

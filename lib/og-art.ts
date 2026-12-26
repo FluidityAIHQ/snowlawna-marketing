@@ -1,17 +1,13 @@
-// SVG artwork embedded (as data URIs) in the generated Open Graph image and Apple touch icon.
-
-const RIDGE = "M48 13H29c-10 0-16 6-16 14 0 5 3 8 9 10l13-8-7-2c-2-.5-3-1-3-2 0-2 2-2 4-2h12Z";
-const SWEEP = "M16 51h19c10 0 16-6 16-13 0-5-3-8-9-10l-13 8 7 2c2 .5 3 1 3 2 0 2-2 2-4 2H23Z";
-const BLADE = "m16 51 7-9h16l-14 9Z";
+// SVG artwork embedded in generated metadata images.
+import { blade, ridge, sweep, tile } from "./brand-art";
 
 export const toDataUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
-export const markSvg = (tile = "#1c1c1c", stroke = "#2e2e2e", rounded = true) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${
-    rounded
-      ? `<rect x=".75" y=".75" width="62.5" height="62.5" rx="15.25" fill="${tile}" stroke="${stroke}" stroke-width="1.5"/>`
-      : `<rect width="64" height="64" fill="${tile}"/>`
-  }<path fill="#f3f6f7" d="${RIDGE}"/><path fill="#92c6d2" d="${SWEEP}"/><path fill="#6cbb91" d="${BLADE}"/></svg>`;
+// iOS supplies the corner radius. Keep the background full bleed.
+export const appleIconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 456">
+  <rect width="456" height="456" fill="${tile.fill}"/>
+  ${[ridge, sweep, blade].map(({ fill, d }) => `<path fill="${fill}" d="${d}"/>`).join("")}
+</svg>`;
 
 const hipRoof = (roof: string, line: string) =>
   `<rect x="100" y="170" width="200" height="130" fill="${roof}"/>` +
