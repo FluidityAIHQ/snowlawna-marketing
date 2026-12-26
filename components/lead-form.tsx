@@ -180,8 +180,8 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
         </h3>
         <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-fg-2">{intentCopy[status.intent].success}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <DemoAppLink href={site.demoAppUrl} size="md">
-            Open Snowlawna
+          <DemoAppLink href={site.demoAppUrl + "/signup"} size="md">
+            Start free trial
           </DemoAppLink>
           <button type="button" onClick={() => setStatus({ state: "idle" })} className={buttonClass({ variant: "ghost" })}>
             Send another
@@ -207,25 +207,41 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
 
       <fieldset>
         <legend className="sr-only">What would you like to do?</legend>
+        {/* Native links reload the right required fields when JS is unavailable. */}
+        {!hydrated && <input type="hidden" name="intent" value={intent} />}
         <div className="sl-intents">
-          {LEAD_INTENTS.map((value) => (
-            <label key={value}>
-              <input
-                type="radio"
-                name="intent"
-                value={value}
-                checked={intent === value}
-                onChange={() => {
-                  setIntent(value);
-                  setErrors({});
-                }}
-                className="sr-only"
-              />
-              {value === "demo" ? <CalendarDays aria-hidden size={17} /> : <MessageSquare aria-hidden size={17} />}
-              <span className="sl-short-intent">{SHORT_TABS[value]}</span>
-              <span className="sl-long-intent">{intentCopy[value].tab}</span>
-            </label>
-          ))}
+          {LEAD_INTENTS.map((value) => {
+            const label = (
+              <>
+                {value === "demo" ? <CalendarDays aria-hidden size={17} /> : <MessageSquare aria-hidden size={17} />}
+                <span className="sl-short-intent">{SHORT_TABS[value]}</span>
+                <span className="sl-long-intent">{intentCopy[value].tab}</span>
+              </>
+            );
+            if (!hydrated) return (
+              <Link key={value} href={`/contact?intent=${value}#lead-form`} aria-current={intent === value ? "true" : undefined}>
+                {label}
+              </Link>
+            );
+            return (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="intent"
+                  value={value}
+                  checked={intent === value}
+                  disabled={submitting}
+                  onChange={() => {
+                    setIntent(value);
+                    setErrors({});
+                    setStatus({ state: "idle" });
+                  }}
+                  className="sr-only"
+                />
+                {label}
+              </label>
+            );
+          })}
         </div>
       </fieldset>
 

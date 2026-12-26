@@ -8,16 +8,10 @@ import type { LeadIntent } from "@/lib/lead-schema";
 /** Fired on window so the lead form on the current page can switch tabs. */
 export const LEAD_INTENT_EVENT = "snowlawna:lead-intent";
 
-// Pages that render the lead form, and the anchor to scroll to on each.
-const FORM_ANCHORS: Record<string, string> = {
-  "/": "#get-started",
-  "/contact": "#lead-form",
-};
-
 /**
  * A call to action for one lead intent (book a demo or contact sales).
- * On pages with the form it scrolls there and preselects the intent; elsewhere it opens
- * /contact with the intent in the URL.
+ * The home page opens in demo mode. Elsewhere, include the intent in the
+ * link so the right fields appear even before hydration.
  */
 export function IntentLink({
   intent,
@@ -31,14 +25,21 @@ export function IntentLink({
   onNavigate?: () => void;
 }) {
   const pathname = usePathname();
-  const anchor = FORM_ANCHORS[pathname];
-
-  if (anchor) {
+  const destination = `/contact?intent=${intent}#lead-form`;
+  if (pathname === "/contact" || (pathname === "/" && intent === "demo")) {
+    const anchor = pathname === "/" ? "#get-started" : "#lead-form";
     return (
       <a
-        href={anchor}
+        href={pathname === "/" ? anchor : destination}
         className={className}
-        onClick={() => {
+        onClick={(event) => {
+          if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+          // Avoid remounting the contact form and dropping details already typed.
+          if (pathname === "/contact") {
+            event.preventDefault();
+            window.history.replaceState(null, "", destination);
+            document.getElementById("lead-form")?.scrollIntoView();
+          }
           window.dispatchEvent(new CustomEvent<LeadIntent>(LEAD_INTENT_EVENT, { detail: intent }));
           onNavigate?.();
         }}
@@ -49,7 +50,7 @@ export function IntentLink({
   }
 
   return (
-    <Link href={`/contact?intent=${intent}#lead-form`} className={className} onClick={onNavigate}>
+    <Link href={destination} className={className} onClick={onNavigate}>
       {children}
     </Link>
   );

@@ -27,15 +27,15 @@ export type LeadErrors = Partial<Record<LeadField, string>>;
 export const intentCopy: Record<LeadIntent, { tab: string; submit: string; successTitle: string; success: string }> = {
   demo: {
     tab: "Book a demo",
-    submit: "Book a demo",
+    submit: "Request a demo",
     successTitle: "Demo request received.",
-    success: "We'll be in touch by email to find a time that works for you.",
+    success: "Our team will email you to arrange a time. Your demo is confirmed once you agree on a date.",
   },
   contact: {
     tab: "Contact sales",
     submit: "Send message",
     successTitle: "Message received.",
-    success: "Thanks for getting in touch. We'll reply to you by email.",
+    success: "Our team will reply to the work email you provided.",
   },
 };
 
@@ -47,7 +47,8 @@ export const fleetSizeLabels: Record<FleetSize, string> = {
 };
 
 const LIMITS = { name: 100, email: 254, company: 120, message: 2000, source: 200 } as const;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+// Keep the reply address to one mailbox, even for submissions outside the browser.
+const EMAIL_PATTERN = /^[^\s@,;<>:"]+@[^\s@,;<>:"]+\.[^\s@,;<>:"]{2,}$/;
 
 export function isLeadIntent(value: unknown): value is LeadIntent {
   return typeof value === "string" && (LEAD_INTENTS as readonly string[]).includes(value);
@@ -96,7 +97,7 @@ export function validateLead(
   if (intent === "contact" && message.length < 10) errors.message = "Tell us a little more (at least 10 characters).";
   else if (message.length > LIMITS.message) errors.message = `Keep it under ${LIMITS.message} characters.`;
 
-  const source = text(raw.source).slice(0, LIMITS.source);
+  const source = text(raw.source).split(/[?#]/, 1)[0].slice(0, LIMITS.source);
 
   if (!intent || Object.keys(errors).length > 0) return { ok: false, errors };
 
@@ -110,7 +111,7 @@ export function validateLead(
       fleetSize,
       services,
       message,
-      source: source.startsWith("/") ? source : undefined,
+      source: source.startsWith("/") && !source.startsWith("//") ? source : undefined,
     },
   };
 }

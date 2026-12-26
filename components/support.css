@@ -85,7 +85,7 @@
   border-radius: .875rem;
 }
 
-.sl-intents label,
+.sl-intents :is(label, a),
 .sl-services label {
   display: flex;
   align-items: center;
@@ -99,21 +99,21 @@
   user-select: none;
 }
 
-.sl-intents label {
+.sl-intents :is(label, a) {
   justify-content: center;
 }
 
-.sl-intents label:hover {
+.sl-intents :is(label, a):hover {
   color: var(--theme-spruce);
 }
 
-.sl-intents label:has(:checked) {
+.sl-intents :is(label:has(:checked), [aria-current="true"]) {
   color: var(--theme-fg);
   background: var(--theme-surface);
   box-shadow: 0 1px 4px color-mix(in oklab, var(--theme-ink) 12%, transparent);
 }
 
-.sl-intents label:has(:checked) svg {
+.sl-intents :is(label:has(:checked), [aria-current="true"]) svg {
   color: var(--theme-spruce);
 }
 
@@ -121,7 +121,8 @@
   display: none;
 }
 
-.sl-lead label:has(:focus-visible) {
+.sl-lead label:has(:focus-visible),
+.sl-intents a:focus-visible {
   outline: 2px solid var(--theme-spruce);
   outline-offset: 2px;
 }

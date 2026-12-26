@@ -23,8 +23,8 @@ export default async function ThanksPage({ searchParams }: PageProps<"/thanks">)
       </h1>
       <p className="sl-page-summary">{intentCopy[value].success}</p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
-        <DemoAppLink href={site.demoAppUrl} variant="primary" size="lg">
-          Open Snowlawna
+        <DemoAppLink href={site.demoAppUrl + "/signup"} variant="primary" size="lg">
+          Start free trial
         </DemoAppLink>
         <ButtonLink href="/" variant="secondary" size="lg">
           Back to the homepage

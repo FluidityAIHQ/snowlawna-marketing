@@ -36,7 +36,7 @@ Archivo and IBM Plex Mono load from app/fonts. The local build includes the font
 2. In Vercel, choose **Add New → Project** and import the repository. The framework preset is
    **Next.js**; keep the default build command (`npm run build`), output settings and install
    command.
-3. Optional: add the environment variables below (**Settings → Environment Variables**).
+3. Add the required production storage variables below (**Settings → Environment Variables**).
 4. Deploy. Every push to the default branch deploys to production; other branches get preview URLs.
 
 With the Vercel CLI instead: `npx vercel` for a preview, `npx vercel --prod` for production.
@@ -70,10 +70,11 @@ and `contact`. The browser and the server validate with the same code (`lib/lead
   per-field messages, `429` with `Retry-After` when rate limited, `413`/`415`/`400` for oversized,
   non-JSON/form or unreadable bodies.
 - **Form posts** (the same form without JavaScript): `303` redirect to `/thanks?intent=…`, or back
-  to `/contact?error=invalid|rate`.
+  to `/contact?error=invalid|rate|storage`.
 - **Spam:** a hidden honeypot field (`website`). Bots that fill it get a normal success response,
   but nothing is stored. There's also a best-effort limit of 5 submissions per IP per 10 minutes,
-  kept in memory per server instance.
+  kept in memory per server instance. The endpoint rejects foreign browser origins (403)
+  and enforces a 16 KiB body limit for all submission formats, including streamed requests.
 
 ```sh
 curl -X POST http://localhost:3000/api/leads -H 'Content-Type: application/json' \
@@ -89,7 +90,21 @@ inserts via the server only and waits for Supabase confirmation before answering
 
 Database or network failure answers 503 (or redirects a non-JavaScript form back with an
 error). There is no production fallback to `/tmp` or runtime logs. Customer details are
-not logged. Review enquiries in the Supabase table editor; email notifications are not enabled.
+not logged.
+
+### Sales follow-up
+
+The application repository's `marketing_lead_alerts` migration queues new enquiries when
+Supabase saves them. The dashboard's five-minute job sends an internal digest of queued
+enquiries using its existing email configuration. The marketing site needs no mail credentials.
+Keep the alert recipient and any mail credentials in the dashboard project only.
+
+Review `marketing_leads` in the Supabase table editor, newest first, and reply directly to
+the requester. Existing rows from before the migration do not generate alerts. If a digest
+does not arrive, check the table, dashboard jobs and mail delivery status before asking a
+visitor to resubmit. A successful form submission records a request. It does not reserve
+a meeting time, send an automated reply or create a trial workspace. The separate **Start
+free trial** link opens the dashboard signup page.
 
 Without database credentials, local development uses `.data/leads.jsonl` (or `LEADS_FILE`).
 A partial configuration fails instead of silently switching storage.
@@ -125,6 +140,7 @@ lib/
   site.ts               URLs and site constants
   content.ts            FAQ and monthly pricing
   lead-schema.ts        Lead validation shared by client and server
+  lead-request.ts       Server-side origin, request format and size checks
   leads.ts              Lead storage for local and production modes
   rate-limit.ts  sample-quote.ts  og-art.ts
 public/brand/           Logo SVGs
