@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 const origin = new URL(process.argv[2] ?? "http://127.0.0.1:3087").origin;
 const globalSite = "https://snowlawna.com";
 const canada = "https://snowlawna.ca";
+const sitemapOrigin = origin === canada ? canada : globalSite;
 const unique = { title: new Set(), description: new Set() };
 const linked = new Set(["/"]);
 
@@ -24,7 +25,7 @@ const clean = text => text.replace(/<[^>]*>/g, "").replace(/&(?:#x27|#39|apos);/
 const robots = await get("/robots.txt");
 assert.match(robots, /^user-agent:\s*\*\s*\nallow:\s*\/\s*$/im);
 assert.doesNotMatch(robots, /^disallow:\s*\/\s*$/im);
-assert.match(robots, /^sitemap:\s*https:\/\/snowlawna\.com\/sitemap\.xml\s*$/im);
+assert.ok(robots.includes("Sitemap: " + sitemapOrigin + "/sitemap.xml"), "Sitemap host must match this site");
 assert.ok(tags(await get("/thanks"), "meta").some(m => m.name === "robots" && /noindex/i.test(m.content)), "/thanks needs noindex");
 
 const index = await get("/llms.txt");
@@ -35,8 +36,9 @@ assert.ok(paths.has("/") && !paths.has("/thanks") && paths.size === urls.length,
 
 for (const url of urls) {
   const path = url.pathname;
-  assert.equal(url.href, globalSite + path, `Noncanonical sitemap entry ${url}`);
-  assert.ok(index.includes("(" + url.href + ")"), `Missing index link for ${url}`);
+  assert.equal(url.href, sitemapOrigin + path, `Unexpected sitemap host for ${url}`);
+  const canonical = globalSite + path;
+  assert.ok(index.includes("(" + canonical + ")"), `Missing index link for ${url}`);
   const raw = await get(path);
   const html = raw.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
   const links = tags(html, "link");
@@ -45,8 +47,8 @@ for (const url of urls) {
   const checkUrl = (values, expected, label) => {
     assert.deepEqual(values.map(value => new URL(value).href), [expected], `${path} ${label}`);
   };
-  checkUrl(links.filter(l => l.rel === "canonical").map(l => l.href), url.href, "canonical");
-  checkUrl(property("og:url"), url.href, "og:url");
+  checkUrl(links.filter(l => l.rel === "canonical").map(l => l.href), canonical, "canonical");
+  checkUrl(property("og:url"), canonical, "og:url");
   assert.match(property("og:image")[0] ?? "", /^https:\/\/.+/, `${path} og:image`);
   for (const [lang, host] of [["en-CA", canada], ["en-US", globalSite], ["x-default", globalSite]]) {
     checkUrl(links.filter(l => l.rel === "alternate" && l.hreflang === lang).map(l => l.href), host + path, lang);

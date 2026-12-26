@@ -44,6 +44,7 @@ With the Vercel CLI instead: `npx vercel` for a preview, `npx vercel --prod` for
 Set `NEXT_PUBLIC_SITE_URL=https://snowlawna.com` for production. Both domains serve the
 same English pages. Vercel routes Canadian visits to .ca and US visits to .com.
 Every public page identifies the preferred .com URL and its regional alternatives.
+Each domain serves its own robots.txt and sitemap with matching regional URLs.
 Use `npm run check:search -- https://snowlawna.ca` in Canada, or the .com host in the US.
 For local checks build and start with that same environment variable and pass the local origin.
 The test checks anonymous HTML without executing client scripts.
