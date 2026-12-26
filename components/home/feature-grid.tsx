@@ -15,7 +15,7 @@ const work = [
     copy: "Check the weather, dispatch plows and follow the storm route on a full-screen map. See which driveways still need a pass.",
   },
   {
-    job: "Commercial sites", photo: "/audiences/property-management.webp", Icon: Building2,
+    job: "Commercial sites", photo: "/audiences/commercial-seasons.webp", Icon: Building2,
     copy: "Keep the contract, service notes and dispatch status for every site together. Export contract lists and summaries as CSV or text.",
   },
 ];
