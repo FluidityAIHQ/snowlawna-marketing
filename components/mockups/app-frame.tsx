@@ -144,11 +144,11 @@ export function AppFrame({
         </div>
         <div className="mx-auto flex h-6 max-w-[70%] min-w-0 items-center gap-1.5 rounded-md border border-line bg-surface px-3 font-mono text-[11px] text-fg-3">
           <Lock aria-hidden className="size-3 shrink-0 text-fg-3" />
-          <span className="truncate">snowlawna.vercel.app{path}</span>
+          <span className="truncate">app.snowlawna.com{path}</span>
         </div>
         <div aria-hidden className="w-10" />
       </div>
-      <div className="flex h-[30rem] @3xl:h-[37rem]">
+      <div className="workspace-screen flex h-[30rem] @3xl:h-[37rem]">
         <Sidebar active={active} />
         <div className="flex min-w-0 flex-1 flex-col">
           <header className="flex h-14 shrink-0 items-center gap-3 border-b border-line bg-surface px-4 @xl:px-5">

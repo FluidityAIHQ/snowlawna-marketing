@@ -28,8 +28,7 @@ npm run dev          # http://localhost:3000
 | `npm run lint` | ESLint (flat config, `eslint-config-next`) |
 | `npm run typecheck` | Generates route types (`next typegen`), then `tsc --noEmit` |
 
-The build downloads the two web fonts (Archivo, IBM Plex Mono) through `next/font/google`, so it
-needs network access to Google Fonts. Vercel builds have this.
+Archivo and IBM Plex Mono load from app/fonts. The local build includes the fonts and their licences. Photography is documented in ASSETS.md.
 
 ## Deploy to Vercel
 
@@ -54,7 +53,7 @@ Production storage credentials are required; see `.env.example`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical site URL for metadata, OG images, robots and sitemap |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Shown on `/contact`, and offered as a prefilled `mailto:` if a form submission fails. Unset = no email shown anywhere |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Shown on `/contact`, and offered as a prefilled `mailto:` if a form submission fails. Defaults to team@fluidityai.com |
 | `SUPABASE_URL` | Supabase project URL for durable lead storage |
 | `SUPABASE_SECRET_KEY` | Server-only production storage credential |
 | `LEADS_FILE` | Local-development JSONL file only |
@@ -94,48 +93,13 @@ A partial configuration fails instead of silently switching storage.
 
 Run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` before deployment.
 
-## Before launch: placeholder content to review
+## Local design preview
 
-- **Testimonials** (`lib/content.ts`) are stubs, not real customer quotes. While
-  `testimonials.isPlaceholder` is `true` the section says so on the page. Replace them with
-  approved, attributable quotes, then set it to `false`.
-- **Pricing** (`lib/content.ts` → `plans`) lists what each tier includes and sends people to
-  "Contact sales"; no prices are published. Confirm the tiers match what sales will offer.
-- **Privacy and Terms** are plain-language drafts marked "Draft" on the page. Have them reviewed,
-  then remove the notice in `components/legal-page.tsx`.
-- **Product screens** are HTML/SVG replicas of the app with illustrative data (fictional streets,
-  clients and example brands), labelled as such on the page. To show real screenshots instead, add
-  images under `public/` and swap them into `components/mockups/`.
-- **FAQ** mentions the demo login email (`alex@snowlawna.demo`) but never the password.
+The seasonal homepage and supporting pages share the navigation and footer. Winter and summer switch on demand. The interactive tour uses illustrated records and runs once per play. The map comparison supports pointer, touch and keyboard input.
 
-Product claims in the copy are taken from the app's own docs (README, QUOTATIONS.md, THEME.md): for
-example, the measure-to-quote pricing in the sample estimate uses the app's demo rates. Keep them in
-sync as the product changes.
+The calculator and FAQ share the monthly rates in lib/content.ts. Transaction fees appear separately. Placeholder testimonials are omitted. The privacy and terms text retains its draft status.
 
-## Design system
-
-- **Colour:** the product's charcoal theme. Canvas `#0e0f11`, surfaces `#141518`/`#1a1c1f`,
-  text `#e6e7e8`/`#b4b8bc`, ice `#92c6d2` for links, focus and winter, spruce `#6cbb91` for success
-  and lawn. Tokens are Tailwind v4 theme variables in `app/globals.css`, and the default Tailwind
-  palette is removed so off-brand colours can't creep in. Primary buttons are light neutral on
-  charcoal, as in the app.
-- **Type:** Archivo, using its width axis semi-expanded (`font-wide`) for headlines, with IBM Plex
-  Mono for labels, measurements and eyebrows. The OG image uses static Archivo TTFs in
-  `assets/fonts` (SIL Open Font License, see `assets/fonts/OFL.txt`).
-- **Logo:** the product's "Seasonal Switch" S mark, recoloured for charcoal: a snow ridge, an ice
-  sweep and a spruce lawn blade. Files are in `public/brand/` (mark, glyph, wordmark for dark and
-  light backgrounds), plus `app/icon.svg`, a generated `apple-icon` and `opengraph-image`. The
-  inline React version is `components/brand/logo.tsx`; keep its geometry in sync with the SVGs.
-- **Motifs:** survey grid, trace vertices, ft² labels, routes with stops. The logo's diagonal
-  blade marks eyebrows.
-- **Motion:** staggered hero entrance, traces that draw in, scroll reveals (`data-reveal`, see
-  `components/reveal-observer.tsx`), a one-time thaw on the season divider and small hover lifts.
-  Every animation sits behind `prefers-reduced-motion: no-preference`. Scroll-revealed content is
-  only hidden when scripting is available, so the page reads fully with JavaScript off.
-- **Accessibility:** skip link, landmarks, visible focus rings, an ARIA slider for the season
-  divider and ARIA tabs for the product tour (both keyboard operable), native radios and checkboxes
-  in forms, errors tied to fields with `aria-describedby`, and focus moved to the first invalid
-  field or the success message.
+Global tokens live in app/globals.css. The seasonal photography, layout, responsive styles, scroll effects and extended palette live in app/seasonal.css. Form and supporting page styles live in components/support.css. Motion respects the system preference for reduced motion.
 
 ## Project structure
 
@@ -150,15 +114,15 @@ app/
 components/
   home/                 Landing page sections
   mockups/              App frame and product screens (dispatch, map, contracts, measure)
-  illustrations/        Property scene, its aerial winter/summer version for the hero, and street
+  illustrations/        Property scene, its winter and summer comparison, and street
                         map, as SVG
   brand/logo.tsx        Mark and wordmark
   lead-form.tsx  intent-link.tsx  site-header.tsx  site-footer.tsx  …
 lib/
   site.ts               URLs and site constants
-  content.ts            FAQ, plans, testimonials
+  content.ts            FAQ and monthly pricing
   lead-schema.ts        Lead validation shared by client and server
-  leads.ts              Lead storage (demo file sink)
+  leads.ts              Lead storage for local and production modes
   rate-limit.ts  sample-quote.ts  og-art.ts
 public/brand/           Logo SVGs
 assets/fonts/           Static Archivo TTFs for OG images (OFL)

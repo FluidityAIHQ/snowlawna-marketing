@@ -1,76 +1,72 @@
-import type { CSSProperties } from "react";
-import { ArrowRight, Snowflake } from "lucide-react";
-import { HeroVideo } from "@/components/home/hero-video";
-import { SeasonSplit } from "@/components/home/season-split";
-import { IntentLink } from "@/components/intent-link";
-import { ButtonArrow, buttonClass } from "@/components/ui/button";
+"use client";
 
-const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
+import { memo, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { ArrowDown, ArrowRight, Pause, Play, Snowflake, Sun } from "lucide-react";
+import { site } from "@/lib/site";
+
+// Deterministic placement keeps the same flurry through hydration and season changes.
+const Weather = memo(function Weather() {
+  return (
+    <div className="weather" aria-hidden>
+      {Array.from({ length: 86 }, (_, i) => {
+        const n = (i * 7919 + i * i * 347) % 1009;
+        return <i key={i} style={{
+          left: (i * 37.13) % 117 + "%",
+          top: (n % 103) + "%",
+          "--speed": (5 + (n % 90) / 10) + "s",
+          "--offset": (-n / 29) + "s",
+          "--alpha": 0.22 + (n % 51) / 100,
+          "--flake": 1.5 + (n % 40) / 10 + "px",
+        } as CSSProperties} />;
+      })}
+    </div>
+  );
+});
 
 export function Hero() {
+  const [summer, setSummer] = useState(false);
+  const [paused, setPaused] = useState(false);
   return (
-    // Fills the screen, under the fixed header (pt-header), so the content centres in the space below it
-    <section
-      aria-labelledby="hero-title"
-      className="relative isolate flex min-h-viewport flex-col justify-center overflow-hidden pt-header"
-    >
-      {/* Snowfall footage under a canvas scrim (hero-scrim in globals.css) that keeps the copy readable */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <HeroVideo className="absolute inset-0 size-full object-cover" />
-        <div className="hero-scrim absolute inset-0" />
-      </div>
-      {/* Architectural survey grid and dual-season ambient light */}
-      <div
-        aria-hidden
-        className="bg-survey absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_85%_75%_at_55%_10%,black_25%,transparent_80%)]"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[radial-gradient(50%_45%_at_76%_20%,color-mix(in_oklab,var(--color-spruce)_13%,transparent),transparent_70%),radial-gradient(40%_40%_at_20%_15%,color-mix(in_oklab,var(--color-ice)_11%,transparent),transparent_70%)]"
-      />
-
-      <div className="wrap grid items-center gap-14 py-12 sm:py-16 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1.06fr)] lg:gap-12 lg:py-8 xl:gap-16">
-        <div className="max-w-xl">
-          <IntentLink
-            intent="demo"
-            className="anim-rise group inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-surface/90 py-1 pr-3.5 pl-1.5 text-xs font-medium text-fg-2 shadow-card backdrop-blur transition-colors hover:border-spruce/50 hover:text-fg"
-          >
-            <span className="inline-flex items-center gap-1 rounded-full bg-spruce/12 px-2.5 py-0.5 font-mono text-[10px] font-medium tracking-[0.12em] text-spruce uppercase">
-              <Snowflake aria-hidden className="size-3" /> New
-            </span>
-            See Snowlawna in action
-            <ArrowRight aria-hidden className="size-3.5 text-spruce transition-transform motion-safe:group-hover:translate-x-0.5" />
-          </IntentLink>
-
-          <h1
-            id="hero-title"
-            className="mt-7 font-wide text-[clamp(2.65rem,1rem+6vw,4.35rem)] leading-[0.95] font-bold tracking-[-0.035em] text-snow lg:text-[clamp(3.25rem,0.9rem+4.1vw,4.45rem)]"
-          >
-            <span className="anim-rise block" style={delay(80)}>
-              Two seasons<span className="text-ice">.</span>
-            </span>
-            <span className="anim-rise block" style={delay(180)}>
-              One operation<span className="text-spruce">.</span>
-            </span>
-          </h1>
-
-          <p className="anim-rise mt-6 max-w-[34rem] text-lg leading-relaxed text-fg-2 sm:text-xl" style={delay(300)}>
-            Snowlawna is the operations board for lawn and snow contractors. Dispatch crews, measure properties from
-            satellite imagery, send seasonal quotes and keep every contract on track, all under your own brand.
-          </p>
-
-          <div className="anim-rise mt-8 grid gap-3 sm:flex sm:flex-wrap sm:items-center" style={delay(420)}>
-            <IntentLink intent="demo" className={buttonClass({ size: "lg" })}>
-              Book a demo
-              <ButtonArrow />
-            </IntentLink>
-          </div>
-
+    <section className="season-hero" data-summer={summer} data-paused={paused} aria-labelledby="hero-title">
+      <div className="scenery" aria-hidden>
+        <div className="scene winter">
+          <Image unoptimized src="/hero/winter.webp" fill preload alt="" />
         </div>
-
-        <div className="relative z-10 xl:-mr-6">
-          <div className="anim-float" style={delay(150)}>
-            <SeasonSplit />
+        <div className="scene summer">
+          <Image unoptimized src="/hero/summer.webp" fill loading="eager" alt="" />
+        </div>
+        <Weather />
+      </div>
+      <div className="page-gutter hero-inner">
+        <div className="hero-copy">
+          <div className="season-kicker anim-rise">
+            {summer ? <Sun size={19} aria-hidden /> : <Snowflake size={20} aria-hidden />}
+            Snow &amp; lawn software
+          </div>
+          <h1 id="hero-title"><span>Two seasons.</span>{" "}<span>One operation.</span></h1>
+          <p>Quote properties, dispatch crews and track every job in one place, from the first snowfall to the last cut.</p>
+          <div className="hero-actions">
+            <a href={site.demoAppUrl + "/signup"} className="action main-trial">Start free trial <ArrowRight size={19} aria-hidden /></a>
+            <a className="action product-play" href="#product" onClick={() => window.dispatchEvent(new Event("snowlawna:tour"))}>
+              <Play size={16} fill="currentColor" aria-hidden /> Watch tour
+            </a>
+          </div>
+        </div>
+        <div className="hero-bottom">
+          <a className="explore" href="#product"><span><ArrowDown size={18} aria-hidden /></span> Scroll to explore</a>
+          <div className="weather-controls">
+            <div role="group" aria-label="Choose season" className="seasons">
+              <button type="button" aria-pressed={!summer} onClick={() => setSummer(false)}>
+                <Snowflake aria-hidden size={17} /> Winter
+              </button>
+              <button type="button" aria-pressed={summer} onClick={() => setSummer(true)}>
+                <Sun aria-hidden size={17} /> Summer
+              </button>
+            </div>
+            <button className="pause-scene" onClick={() => setPaused(!paused)} aria-label={paused ? "Play weather animation" : "Pause weather animation"}>
+              {paused ? <Play size={15} fill="currentColor" /> : <Pause size={15} fill="currentColor" />}
+            </button>
           </div>
         </div>
       </div>

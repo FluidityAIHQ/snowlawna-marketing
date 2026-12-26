@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { Menu, Moon, Sun, X } from "lucide-react";
-import { Wordmark } from "@/components/brand/logo";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { Signature } from "@/components/brand/signature";
 import { IntentLink } from "@/components/intent-link";
-import { ButtonArrow, buttonClass } from "@/components/ui/button";
+
 import { mainNav, site } from "@/lib/site";
 
 const THEME_EVENT = "snowlawna:theme";
@@ -27,7 +27,7 @@ function getIsDarkSnapshot(): boolean {
   return document.documentElement.dataset.theme === "dark";
 }
 
-function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle() {
   const isDark = useSyncExternalStore(subscribeToTheme, getIsDarkSnapshot, () => false);
 
   const toggleTheme = () => {
@@ -53,13 +53,10 @@ function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={isDark}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-line-strong bg-surface/85 text-fg-2 shadow-[0_1px_2px_rgb(15_15_18/0.05)] backdrop-blur-sm transition-colors hover:border-fg/35 hover:bg-surface-2 hover:text-fg ${className}`}
+      className="theme-button"
     >
-      {isDark ? (
-        <Sun aria-hidden className="size-4 text-fg transition-transform duration-200" strokeWidth={2} />
-      ) : (
-        <Moon aria-hidden className="size-4 text-fg transition-transform duration-200" strokeWidth={2} />
-      )}
+      {isDark ? <Sun aria-hidden size={17} /> : <Moon aria-hidden size={17} />}
+      {isDark ? "Light mode" : "Dark mode"}
     </button>
   );
 }
@@ -79,114 +76,51 @@ export function SiteHeader() {
       toggleRef.current?.focus();
     };
     const onResize = () => {
-      if (window.matchMedia("(min-width: 64rem)").matches) setOpen(false);
+      if (window.matchMedia("(width > 64rem)").matches) setOpen(false);
     };
     const root = document.documentElement;
+    const content = document.querySelectorAll<HTMLElement>("main,body > footer");
+    content.forEach(element => { element.inert = true; });
     root.style.overflow = "hidden";
     document.addEventListener("keydown", onKeyDown);
     window.addEventListener("resize", onResize);
     return () => {
       root.style.overflow = "";
+      content.forEach(element => { element.inert = false; });
       document.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("resize", onResize);
     };
   }, [open]);
 
   const close = () => setOpen(false);
-  const solid = scrolled || open;
+  const solid = scrolled || open || pathname !== "/";
+  const nav = mainNav.map((item) => (
+    <Link key={item.href} href={item.href} onClick={close} aria-current={pathname === item.href ? "page" : undefined}>
+      {item.label}
+    </Link>
+  ));
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50">
-      <div
-        aria-hidden
-        className={`absolute inset-0 border-b transition-[background-color,border-color,backdrop-filter,box-shadow] duration-300 ${
-          solid
-            ? "border-line bg-canvas/85 shadow-[0_8px_30px_-16px_rgb(15_15_18/0.12)] backdrop-blur-xl backdrop-saturate-150"
-            : "border-transparent bg-transparent"
-        }`}
-      />
-      {/* Desktop: equal 1fr side columns keep the nav centred on the full header width. */}
-      <div className="wrap relative flex h-header items-center gap-5 lg:grid lg:grid-cols-[1fr_auto_1fr]">
-        <Link href="/" className="-m-1 justify-self-start rounded-lg p-1" aria-label="Snowlawna home" onClick={close}>
-          <Wordmark className="h-7 w-auto text-snow" />
-        </Link>
-
-        <nav aria-label="Main" className="hidden lg:block">
-          <ul
-            className={`flex items-center gap-0.5 rounded-full border px-1.5 py-1 transition-[background-color,border-color,backdrop-filter] duration-300 ${
-              solid ? "border-line/80 bg-surface/70 backdrop-blur-sm" : "border-transparent bg-transparent"
-            }`}
-          >
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={pathname === item.href ? "page" : undefined}
-                  className="rounded-full px-3.5 py-1.5 text-sm font-medium text-fg-2 transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:bg-surface-3 aria-[current=page]:text-fg"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="ml-auto flex items-center gap-2">
-          <ThemeToggle />
-          <div className="hidden items-center gap-2 md:flex">
-            <a href={site.demoAppUrl} className="rounded-lg px-2 py-2 text-sm font-medium text-fg-2 transition-colors hover:text-fg">
-              Log in
-            </a>
-            <IntentLink intent="demo" className={buttonClass({ size: "sm" })}>
-              Book a demo
-              <ButtonArrow />
-            </IntentLink>
-          </div>
-          <button
-            ref={toggleRef}
-            type="button"
-            className={`-mr-1 inline-flex size-9 items-center justify-center text-fg transition-colors lg:hidden ${
-              open ? "bg-transparent" : "rounded-full border border-line-strong bg-surface/85 hover:bg-surface-2"
-            }`}
-            aria-expanded={open}
-            aria-controls={menuId}
-            onClick={() => setOpen((value) => !value)}
-          >
-            <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-            {open ? <X aria-hidden className="size-4" /> : <Menu aria-hidden className="size-4" />}
+    <header className="mast" data-solid={solid}>
+      <div className="page-gutter mast-row">
+        <Signature onClick={close} />
+        <nav aria-label="Main" className="mast-links">{nav}</nav>
+        <div className="mast-actions">
+          <a className="log-in" href={site.demoAppUrl}>Log in</a>
+          <IntentLink intent="demo" onNavigate={close} className="action mast-demo">
+            Book a demo <ArrowUpRight size={17} aria-hidden />
+          </IntentLink>
+          <button ref={toggleRef} type="button" className="menu-trigger" aria-expanded={open}
+            aria-controls={menuId} onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>
+            {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </div>
       </div>
-
-      <div
-        id={menuId}
-        hidden={!open}
-        className="fixed inset-x-0 top-header bottom-0 overflow-y-auto border-t border-line bg-canvas/95 backdrop-blur-xl lg:hidden"
-      >
-        <nav aria-label="Mobile" className="wrap flex min-h-full flex-col pt-4 pb-8">
-          <ul className="divide-y divide-line">
-            {mainNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  onClick={close}
-                  className="flex items-center justify-between py-4 font-wide text-2xl font-semibold tracking-tight text-snow"
-                >
-                  {item.label}
-                  <ButtonArrow />
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-auto grid gap-3 pt-10">
-            <IntentLink intent="demo" onNavigate={close} className={buttonClass({ size: "lg" })}>
-              Book a demo
-              <ButtonArrow />
-            </IntentLink>
-            <a href={site.demoAppUrl} onClick={close} className={buttonClass({ variant: "ghost", size: "lg" })}>
-              Log in
-            </a>
-          </div>
+      <div id={menuId} hidden={!open} className="mobile-panel">
+        <nav aria-label="Mobile" className="page-gutter">
+          {nav}
+          <a href={site.demoAppUrl} onClick={close}>Log in <ArrowUpRight size={26} aria-hidden /></a>
+          <a href={site.demoAppUrl + "/signup"} onClick={close}>Start free trial <ArrowUpRight size={26} aria-hidden /></a>
         </nav>
       </div>
     </header>

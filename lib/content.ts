@@ -32,81 +32,39 @@ export const testimonials = {
   ],
 } as const;
 
-export const plans = [
-  {
-    name: "1 truck",
-    monthly: 128,
-    audience: "One workspace and one truck/driver license.",
-    features: [
-      "Contracts, clients and quotations",
-      "Measure-to-quote with share links",
-      "Dispatch board and live map",
-      "CSV and text exports",
-    ],
-  },
-  {
-    name: "3 trucks",
-    monthly: 186,
-    audience: "One workspace and three truck/driver licenses.",
-    featured: true,
-    features: [
-      "Contracts, clients and quotations",
-      "Measure-to-quote with share links",
-      "Dispatch board and live map",
-      "Your company branding",
-    ],
-  },
-  {
-    name: "10 trucks",
-    monthly: 389,
-    audience: "One workspace and ten truck/driver licenses.",
-    features: [
-      "Contracts, clients and quotations",
-      "Measure-to-quote with share links",
-      "Dispatch board and live map",
-      "Your company branding",
-    ],
-  },
-] as const;
+export const subscription = { workspace: 99, license: 29 } as const;
 
 export const faqs = [
   {
-    question: "Is Snowlawna for snow, lawn or both?",
-    answer:
-      "Both. Contracts can be Snow, Lawn or Snow & lawn, and the same client list, maps and dispatch board carry through the whole year, so you aren't running winter and summer out of different tools.",
+    question: "Can I use Snowlawna for just one season?",
+    answer: "Yes. Choose snow removal, lawn care or both for each contract. Your client list, maps and dispatch board stay in the same workspace year-round.",
   },
   {
-    question: "How does measure-to-quote work?",
-    answer:
-      "Search the address and the map flies to the property on satellite imagery. Trace lawn areas and snow surfaces, draw driveways and walkways, then pick Snow, Lawn or Snow & lawn. The estimate updates as you draw, and you send the customer a share link with the traced property, line items and seasonal total.",
+    question: "How do I quote a property?",
+    answer: "Search for the address on the satellite map. Draw around the lawn, driveway and walkways you service. As you draw, the estimate updates. Send the customer a link to the marked-up map, line items and seasonal total.",
   },
   {
-    question: "How accurate are satellite measurements?",
-    answer:
-      "Accurate enough to quote with confidence, but it's an estimate, not a survey. Areas are calculated geodesically and every point is stored to about a centimetre, but imagery can be dated or slightly offset, so the quote says so and you can adjust shapes before you send it.",
+    question: "How accurate are the measurements?",
+    answer: "Satellite imagery can be dated or slightly offset. Use the calculated areas as estimates, check the boundaries and adjust them before sending the quote.",
   },
   {
-    question: "What happens when a customer accepts a quote?",
-    answer:
-      "After your business completes Stripe onboarding, customers can pay a shared quote through Stripe. Snowlawna confirms the payment before creating the client and active contract. Funds go to your own Stripe account. You can also record a payment collected outside Snowlawna when no online payment is pending.",
+    question: "What happens when a customer pays?",
+    answer: "Once you connect Stripe, a customer can pay through the quote link. Snowlawna confirms payment before creating the client record and activating the contract. Funds go to your Stripe account. You can also record offline payments when no online payment is pending.",
   },
   {
-    question: "Can Snowlawna carry our own branding?",
-    answer:
-      "Yes. Each company gets its own logo, colors and tagline, applied across the workspace, the sign-in page, maps and the quotes your customers open.",
-  },
-  {
-    question: "Can I try it before booking a demo?",
-    answer: "Create a company workspace for a 14-day trial with your own data, or book a guided demo. The subscription is C$99 per workspace plus C$29 per enrolled truck/driver each month, before tax, with no setup fee. Sign in with an email code or passkey.",
+    question: "Can I put my company’s name on quotes?",
+    answer: "Yes. Add your logo, colours and tagline to the workspace, sign-in page, maps and customer quotes. You can set these up separately for each company.",
   },
   {
     question: "Does it work on a phone?",
-    answer:
-      "The workspace works in mobile browsers for checking routes and jobs on the go. Ask us about the current availability of the companion mobile apps.",
+    answer: "You can check jobs and routes from a mobile browser. Contact us for the current availability of the companion apps.",
   },
   {
-    question: "How is Snowlawna priced?",
-    answer:
-      "Per season, based on the size of your operation: routes, crews and device licenses. Tell us about your fleet and we'll send you a quote.",
+    question: "Can I try it before booking a demo?",
+    answer: "Yes. Start a 14-day trial with your own properties and crews. Sign in with an email code or passkey.",
+  },
+  {
+    question: "How does monthly billing work?",
+    answer: `Each workspace costs C$${subscription.workspace} a month plus C$${subscription.license} per enrolled truck or driver, before tax. There’s no setup fee and you can cancel anytime. For each successful CAD customer payment, Snowlawna deducts C$0.10 from your proceeds. Stripe processing fees also apply.`,
   },
 ] as const;

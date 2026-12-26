@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
-import { Check, ChevronDown, LoaderCircle, Snowflake, Sprout, TriangleAlert } from "lucide-react";
+import { CalendarDays, Check, ChevronDown, LoaderCircle, MessageSquare, Snowflake, Sprout, TriangleAlert } from "lucide-react";
 import { LEAD_INTENT_EVENT } from "@/components/intent-link";
 import { ButtonArrow, DemoAppLink, buttonClass } from "@/components/ui/button";
 import {
@@ -18,6 +18,7 @@ import {
   type LeadIntent,
 } from "@/lib/lead-schema";
 import { site } from "@/lib/site";
+import "./support.css";
 
 type Status =
   | { state: "idle" }
@@ -42,13 +43,6 @@ function useHydrated() {
   return useSyncExternalStore(subscribeNever, () => true, () => false);
 }
 
-const inputClass = (invalid: boolean) =>
-  `w-full rounded-xl border bg-canvas px-3.5 text-[15px] text-fg placeholder:text-fg-3/75 outline-none transition-[border-color,box-shadow] duration-200 focus:ring-4 ${
-    invalid
-      ? "border-danger/70 focus:border-danger focus:ring-danger/15"
-      : "border-line-strong hover:border-fg-3/60 focus:border-fg focus:ring-fg/12"
-  }`;
-
 function FieldError({ id, message }: { id: string; message?: string }) {
   if (!message) return null;
   return (
@@ -60,7 +54,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 function Label({ htmlFor, children, optional }: { htmlFor: string; children: ReactNode; optional?: boolean }) {
   return (
-    <label htmlFor={htmlFor} className="mb-1.5 block text-[13px] font-medium text-fg-2">
+    <label htmlFor={htmlFor} className="mb-1.5 block text-sm font-semibold text-fg">
       {children}
       {optional && <span className="font-normal text-fg-3"> (optional)</span>}
     </label>
@@ -179,11 +173,9 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
 
   if (status.state === "success") {
     return (
-      <div role="status" className="flex min-h-[26rem] flex-col items-start justify-center px-1 py-6">
-        <span className="anim-check flex size-12 items-center justify-center rounded-full bg-spruce/15 text-spruce ring-1 ring-spruce/30">
-          <Check aria-hidden className="size-6" strokeWidth={2.4} />
-        </span>
-        <h3 ref={successRef} tabIndex={-1} className="mt-6 font-wide text-2xl font-semibold text-snow outline-none">
+      <div role="status" className="sl-lead flex min-h-[26rem] flex-col items-start justify-center">
+        <Check aria-hidden className="sl-received size-10 text-spruce" strokeWidth={2.4} />
+        <h3 ref={successRef} tabIndex={-1} className="mt-6 text-3xl font-semibold text-snow outline-none">
           {intentCopy[status.intent].successTitle}
         </h3>
         <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-fg-2">{intentCopy[status.intent].success}</p>
@@ -205,7 +197,7 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
   return (
     // Without JavaScript this posts straight to /api/leads (which redirects to /thanks) and the
     // browser's own validation applies; once hydrated, validation and submission happen here.
-    <form ref={formRef} action="/api/leads" method="post" noValidate={hydrated} onSubmit={onSubmit} className="relative grid gap-5">
+    <form ref={formRef} action="/api/leads" method="post" noValidate={hydrated} onSubmit={onSubmit} className="sl-lead relative grid gap-5">
       {notice && (
         <p role="alert" className="flex gap-2.5 rounded-xl border border-warning/30 bg-warning/10 p-3.5 text-sm text-warning">
           <TriangleAlert aria-hidden className="mt-0.5 size-4 shrink-0" />
@@ -215,12 +207,9 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
 
       <fieldset>
         <legend className="sr-only">What would you like to do?</legend>
-        <div className="grid grid-cols-2 gap-1 rounded-full border border-line bg-surface-2 p-1">
+        <div className="sl-intents">
           {LEAD_INTENTS.map((value) => (
-            <label
-              key={value}
-              className="cursor-pointer rounded-full px-2 py-2 text-center text-[13px] font-medium whitespace-nowrap text-fg-2 transition-colors hover:text-fg has-[:checked]:bg-primary has-[:checked]:text-canvas has-[:checked]:shadow-sm has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-fg"
-            >
+            <label key={value}>
               <input
                 type="radio"
                 name="intent"
@@ -232,14 +221,15 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
                 }}
                 className="sr-only"
               />
-              <span className="sm:hidden">{SHORT_TABS[value]}</span>
-              <span className="hidden sm:inline">{intentCopy[value].tab}</span>
+              {value === "demo" ? <CalendarDays aria-hidden size={17} /> : <MessageSquare aria-hidden size={17} />}
+              <span className="sl-short-intent">{SHORT_TABS[value]}</span>
+              <span className="sl-long-intent">{intentCopy[value].tab}</span>
             </label>
           ))}
         </div>
       </fieldset>
 
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="sl-field-pair">
         <div>
           <Label htmlFor={fieldId("name")}>Name</Label>
           <input
@@ -251,7 +241,7 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
             maxLength={100}
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy("name")}
-            className={`${inputClass(Boolean(errors.name))} h-11`}
+            className="sl-input"
             placeholder="Jordan Tremblay"
           />
           <FieldError id={fieldId("name-error")} message={errors.name} />
@@ -268,14 +258,14 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
             maxLength={254}
             aria-invalid={Boolean(errors.email)}
             aria-describedby={describedBy("email")}
-            className={`${inputClass(Boolean(errors.email))} h-11`}
+            className="sl-input"
             placeholder="you@company.com"
           />
           <FieldError id={fieldId("email-error")} message={errors.email} />
         </div>
       </div>
 
-      <div className={`grid gap-5 ${fields.fleet ? "sm:grid-cols-2" : ""}`}>
+      <div className={fields.fleet ? "sl-field-pair" : undefined}>
         <div>
           <Label htmlFor={fieldId("company")} optional={intent !== "demo"}>
             Company
@@ -289,7 +279,7 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
             maxLength={120}
             aria-invalid={Boolean(errors.company)}
             aria-describedby={describedBy("company")}
-            className={`${inputClass(Boolean(errors.company))} h-11`}
+            className="sl-input"
             placeholder="Northline Snow Co."
           />
           <FieldError id={fieldId("company-error")} message={errors.company} />
@@ -306,7 +296,7 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
                 defaultValue=""
                 aria-invalid={Boolean(errors.fleetSize)}
                 aria-describedby={describedBy("fleetSize")}
-                className={`${inputClass(Boolean(errors.fleetSize))} h-11 appearance-none pr-10 has-[option[value=""]:checked]:text-fg-3`}
+                className="sl-input appearance-none"
               >
                 <option value="">Choose one</option>
                 {FLEET_SIZES.map((size) => (
@@ -324,38 +314,21 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
 
       {fields.services && (
         <fieldset aria-describedby={describedBy("services")}>
-          <legend className="mb-1.5 text-[13px] font-medium text-fg-2">
+          <legend className="mb-1.5 text-sm font-semibold text-fg">
             Services you run <span className="font-normal text-fg-3">(optional)</span>
           </legend>
-          <div className="flex flex-wrap gap-2">
+          <div className="sl-services">
             {(
               [
-                [
-                  "snow",
-                  "Snow",
-                  Snowflake,
-                  "text-fg",
-                  "has-[:checked]:border-fg/60 has-[:checked]:bg-surface-3 has-[:focus-visible]:outline-fg",
-                  "text-fg",
-                ],
-                [
-                  "lawn",
-                  "Lawn",
-                  Sprout,
-                  "text-spruce",
-                  "has-[:checked]:border-spruce/60 has-[:checked]:bg-spruce/12 has-[:focus-visible]:outline-spruce",
-                  "text-spruce",
-                ],
+                ["snow", "Snow", Snowflake],
+                ["lawn", "Lawn", Sprout],
               ] as const
-            ).map(([value, label, Icon, color, checkedTone, checkColor]) => (
-              <label
-                key={value}
-                className={`inline-flex h-10 cursor-pointer items-center gap-2 rounded-full border border-line-strong bg-canvas px-4 text-sm text-fg-2 transition-colors select-none hover:border-fg-3/50 has-[:checked]:font-medium has-[:checked]:text-snow has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 ${checkedTone}`}
-              >
-                <input type="checkbox" name="services" value={value} className="peer sr-only" />
-                <Icon aria-hidden className={`size-4 ${color}`} />
+            ).map(([value, label, Icon]) => (
+              <label key={value}>
+                <input type="checkbox" name="services" value={value} className="sr-only" />
+                <Icon aria-hidden size={17} />
                 {label}
-                <Check aria-hidden className={`hidden size-3.5 ${checkColor} peer-checked:block`} strokeWidth={2.5} />
+                <Check aria-hidden className="sl-selected" size={16} strokeWidth={2.5} />
               </label>
             ))}
           </div>
@@ -376,7 +349,7 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
             required={fields.message === "required"}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={describedBy("message")}
-            className={`${inputClass(Boolean(errors.message))} resize-y py-3 leading-relaxed`}
+            className="sl-input resize-y"
             placeholder={
               intent === "contact"
                 ? "Tell us about your routes, crews and what you use today."
@@ -414,7 +387,7 @@ export function LeadForm({ initialIntent = "demo", notice }: { initialIntent?: L
         </div>
       )}
 
-      <div className="grid gap-4">
+      <div className="grid gap-3">
         <button type="submit" disabled={submitting} className={buttonClass({ size: "lg", className: "w-full" })}>
           {submitting ? (
             <>
