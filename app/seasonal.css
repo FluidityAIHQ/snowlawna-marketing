@@ -348,7 +348,6 @@ html:has(.brand-example[open]) {overflow:hidden}
   .tour-details {transition:grid-template-rows .5s var(--ease-out-quint), margin .5s var(--ease-out-quint),visibility .4s}
   .tour-timer {animation:progress 6.2s linear both}
   @keyframes progress {from {transform:scaleX(0)}}
-  .example-frame:not([hidden]) {animation:rise .6s var(--ease-out-quint) both}
   .work-scenes button {transition:flex-grow .8s var(--ease-out-quint)}
   .work-scenes img {transition:transform .7s var(--ease-out-quint)}
   .work-scenes button[aria-pressed=false]:hover img {transform:scale(1.045)}
@@ -423,7 +422,6 @@ html:has(.brand-example[open]) {overflow:hidden}
   .tour-toggle {font-size:.875rem; padding:.35rem 0}
   .tour-view {gap:.75rem}
   .tour-example>p,.property-strip figcaption {font-size:.66rem}
-  .tour-example .workspace-screen {height:24rem}
   .process-copy ol {gap:1.35rem; margin-top:2rem}
   .process-copy .text-link {margin-top:1.4rem}
 .process-copy li {padding-left:2.4rem}
@@ -476,7 +474,6 @@ html:has(.brand-example[open]) {overflow:hidden}
 /* Keep the complete tour control rail in view on short landscape screens. */
 @media (min-width:60rem) and (max-height:54rem) {
   .tour-block {padding-block:3.15rem 5.4rem}
-  .tour-example .workspace-screen {height:clamp(24rem,100svh - 16.65rem,37rem)}
   .tour-text .display-title {font-size:3rem}
   .tour-choices {margin:1.55rem 0 1rem}
   .tour-choices button {padding:.9rem 0}

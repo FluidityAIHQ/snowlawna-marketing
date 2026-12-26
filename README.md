@@ -98,7 +98,7 @@ Run `npm test`, `npm run lint`, `npm run typecheck`, and `npm run build` before 
 
 ## Local design preview
 
-The seasonal homepage and supporting pages share the navigation and footer. Winter and summer switch on demand. The interactive tour uses illustrated records and runs once per play. The map comparison supports pointer, touch and keyboard input.
+The seasonal homepage and supporting pages share the navigation and footer. Winter and summer switch on demand. The interactive tour runs once per play and pauses on interaction. Its edits live in React state until reset or reload. Route locations and property images are illustrative, and dispatch actions cannot contact drivers. The map comparison supports pointer, touch and keyboard input.
 
 The calculator and FAQ share the monthly rates in lib/content.ts. Transaction fees appear separately. Placeholder testimonials are omitted. The privacy and terms text retains its draft status.
 
@@ -116,7 +116,7 @@ app/
   globals.css           Tokens, utilities, motion
 components/
   home/                 Landing page sections
-  mockups/              App frame and product screens (dispatch, map, contracts, measure)
+  demo/                 Interactive Dispatch, Routes, Contracts and Quotes with shared sample records
   illustrations/        Property scene, its winter and summer comparison, and street
                         map, as SVG
   brand/logo.tsx        Mark and wordmark

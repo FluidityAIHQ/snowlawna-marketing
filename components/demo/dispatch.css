@@ -1,0 +1,83 @@
+.ds-container,.ds-board {height:100%}
+.ds-board {overflow:auto; scrollbar-width:thin}
+.ds-board .demo-heading p {font-size:10px; font-weight:650; letter-spacing:.08em; text-transform:uppercase; color:var(--ice-strong); margin-bottom:3px}
+.ds-board h3,.ds-board h3 span,.ds-toggle,.ds-actions,.ds-group,.ds-badges {display:flex; align-items:center; gap:7px}
+.ds-board h3 span {font:550 11px "SL Inter",sans-serif; background:var(--success-soft); color:var(--success); padding:4px 8px; border-radius:20px; gap:5px}
+.ds-board h3 span::before {content:""; width:6px; height:6px; border-radius:50%; background:currentColor}
+.ds-toggle {padding:3px; gap:2px; background:var(--surface); border:1px solid var(--border); border-radius:9px}
+.ds-toggle button {width:30px; height:26px; display:grid; place-items:center; border-radius:6px; color:var(--text-3)}
+.ds-toggle button[aria-pressed=true] {background:var(--surface-3); color:var(--text)}
+.ds-search {position:relative; display:flex; align-items:center; margin-bottom:18px}
+.ds-search svg {position:absolute; left:12px; color:var(--text-3)}
+.ds-search input {width:100%; min-height:38px; padding-left:35px; border-color:var(--border)}
+.ds-queues {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.ds-group {justify-content:space-between; flex-wrap:wrap; min-height:32px; margin-bottom:9px}
+.ds-group h4 {font:700 14px/1.4 var(--font-display)}
+.ds-group small {color:var(--text-3); font:500 12px "SL Inter",system-ui; margin-left:2px}
+.ds-group select {background:var(--surface); color:var(--text-2); font-size:11px; padding:5px 4px; border-radius:7px; border:1px solid var(--border-strong)}
+.ds-cards {display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr)); gap:12px}
+.ds-cards>p {padding:24px 0; color:var(--text-3)}
+.ds-card {position:relative; display:flex; flex-direction:column; min-width:0; gap:11px; overflow:hidden; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px}
+.ds-card[data-tone=warning] {--tone:var(--warning); --tint:var(--warning-soft)}
+.ds-card[data-tone=danger] {--tone:var(--danger); --tint:var(--danger-soft)}
+.ds-card[data-tone=info] {--tone:var(--info); --tint:var(--info-soft)}
+.ds-card[data-tone=success] {--tone:var(--success); --tint:var(--success-soft)}
+.ds-card::before {content:""; position:absolute; inset:0 0 auto; height:3px; background:var(--tone)}
+.ds-badges>* {border-radius:6px; font-size:11px; font-weight:600; padding:3px 8px; color:var(--text-2); background:var(--surface-3)}
+.ds-badges b {color:var(--tone); background:var(--tint)}
+.ds-card h5 {font:700 16px/1.35 var(--font-display)}
+.ds-card h5 button {text-align:left}
+.ds-card h5 button:hover,.ds-choice svg {color:var(--ice-strong)}
+.ds-card dl {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px 6px}
+.ds-card dt {text-transform:uppercase; color:var(--text-3); font-size:10px; font-weight:600; letter-spacing:.06em; margin-bottom:2px}
+.ds-card dd {color:var(--text); font-size:12px; font-weight:500}
+.ds-card p {font-size:12px; color:var(--text-2); line-height:1.5; overflow-wrap:anywhere}
+.ds-card .ds-actions {padding-top:12px; margin-top:auto; border-top:1px solid var(--border); gap:6px; flex-wrap:wrap}
+.ds-card .demo-btn {background:var(--surface-2); padding-inline:9px}
+.ds-card .demo-btn.icon {margin-left:auto}
+.ds-board[data-list=true] :is(.ds-queues,.ds-cards) {grid-template-columns:minmax(0,1fr)}
+.ds-board[data-list=true] .ds-card {flex-flow:row wrap; align-items:center; padding:12px 14px; gap:8px 12px; border-radius:9px}
+.ds-board[data-list=true] .ds-card::before {inset:0 auto 0 0; width:3px; height:auto}
+.ds-board[data-list=true] .ds-card h5 {font-size:14px}
+.ds-board[data-list=true] .ds-card :is(dl,p) {display:none}
+.ds-board[data-list=true] .ds-card .ds-actions {margin-left:auto; padding-top:0; border:0}
+.ds-overlay {position:absolute; inset:0; display:flex; overflow:auto; padding:14px; background:rgb(8 10 12/.68); scrollbar-width:thin}
+.ds-form {background:var(--surface); color:var(--text); margin:auto; width:min(100%,400px); border:1px solid var(--border-strong); padding:18px; border-radius:15px; box-shadow:0 12px 44px rgb(0 0 0/.24)}
+.ds-form h4 {font:700 18px var(--font-display)}
+.ds-form .demo-heading button {padding:5px; color:var(--text-2)}
+.ds-form label {display:grid; gap:5px; font-size:12px; font-weight:550; margin-bottom:12px}
+.ds-form .demo-input {width:100%; background:var(--surface-2); font-weight:400; resize:vertical}
+.ds-form .ds-actions {justify-content:flex-end}
+.ds-form>p {margin-top:12px; font-size:11px; color:var(--text-3)}
+.ds-choice {display:flex; gap:12px; text-align:left; width:100%; align-items:center; border-top:1px solid var(--border); padding:13px 0}
+.ds-choice:hover {background:var(--surface-2)}
+.ds-choice span {flex:1}
+.ds-choice small {display:block; font-size:12px; margin-top:3px; color:var(--text-2)}
+.ds-jobs {margin-bottom:15px; color:var(--text-2)}
+.ds-jobs p {display:flex; justify-content:space-between; align-items:center; gap:10px; border-top:1px solid var(--border); padding:9px 0}
+@container panel (min-width:780px) {
+  .ds-group h4 {font-size:16px}
+  .ds-card {padding:20px; gap:13px}
+  .ds-card h5 {font-size:18px}
+  .ds-card :is(p,dd),.ds-board .demo-btn,.ds-group select {font-size:13px}
+  .ds-queues {gap:22px}
+}
+@container panel (545px < width < 659px) {
+  .ds-group h4 {font-size:12px}
+  .ds-card {padding:13px}
+  .ds-card .demo-btn {padding-inline:6px; font-size:11px}
+}
+@container panel (max-width:545px) {
+  .ds-queues {grid-template-columns:minmax(0,1fr)}
+  .ds-board .demo-heading {gap:8px}
+  .ds-board .demo-heading .demo-btn span {display:none}
+  .ds-search {margin-bottom:12px}
+  .ds-group h4 {font-size:13px}
+  .ds-card {padding:14px}
+  .ds-overlay,.ds-form {padding:12px}
+}
+@container panel (max-width:395px) {
+  .ds-board .demo-heading>div:first-child {width:100%}
+  .ds-board .demo-heading .demo-btn span {display:block}
+  .ds-group select {max-width:110px}
+}

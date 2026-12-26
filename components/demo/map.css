@@ -1,0 +1,105 @@
+/* Routes workspace and inline, offline map. */
+.dtm {
+  display: grid;
+  height: 100%;
+  min-height: 398px;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 32%);
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: 10px;
+  color: var(--text);
+}
+.dtm .demo-heading {margin:0}
+.dtm-search {display:flex; position:relative; align-items:center; min-width:0}
+.dtm-search svg {position:absolute; left:10px; color:var(--text-3)}
+.dtm-search .demo-input {width:100%; min-width:0; padding-left:32px}
+.dtm-canvas,.dtm-panel {border-radius:14px; border:1px solid var(--border); position:relative; overflow:hidden; background:var(--surface); min-width:0}
+.dtm-canvas {isolation:isolate; grid-column:1; background:var(--surface-3)}
+.dtm-pan {position:absolute; inset:0; cursor:grab; touch-action:none; user-select:none; overflow:clip}
+.dtm-pan:focus-visible {outline-offset:-3px}
+.dtm-pan:active {cursor:grabbing}
+.dtm-plane,.dtm-streets,.dtm-lines {position:absolute}
+.dtm-plane {pointer-events:none}
+.dtm-streets {width:180%; height:180%; left:-40%; top:-40%}
+.dtm-lines {inset:0; width:100%; height:100%}
+.dtm-pin,.dtm-truck,.dtm-hq {display:grid; place-items:center; position:absolute; transform:translate(-50%,-50%); color:white; font-weight:700}
+.dtm-pin,.dtm-truck {pointer-events:auto; width:28px; height:28px}
+.dtm-plane button:focus-visible {outline:2px solid var(--route); outline-offset:2px}
+.dtm-pin {transform:translate(-50%,-80%)}
+.dtm-pin i,.dtm-truck,.dtm-hq {
+  background:var(--route,#191e22); border:2px solid white;
+  box-shadow:0 0 0 1px #14161929,0 2px 5px #14161948;
+}
+.dtm-pin i {display:grid; place-items:center; width:17px; height:17px; border-radius:50% 50% 50% 0; transform:rotate(-45deg)}
+.dtm-pin i:empty::before {content:""; width:5px; height:5px; background:#121416; border-radius:100%}
+.dtm-pin i svg {transform:rotate(45deg)}
+.dtm-pin:hover i,.dtm-pin[aria-pressed=true] i {width:23px; height:23px; box-shadow:0 0 0 5px color-mix(in srgb,var(--route) 28%,transparent)}
+.dtm-truck {border-radius:50%; width:25px; height:25px}
+.dtm-truck:hover {box-shadow:0 0 0 4px color-mix(in srgb,var(--route) 26%,transparent)}
+.dtm-hq {padding:2px 5px; font-size:10px; border-radius:5px; line-height:1.2}
+.dtm-glass {
+  position:absolute; display:flex; gap:2px; padding:3px; border-radius:10px;
+  background:color-mix(in srgb,var(--surface) 92%, transparent);
+  border:1px solid var(--border-strong); box-shadow:0 3px 10px #14161920;
+  backdrop-filter:blur(12px);
+}
+.dtm-tools {top:9px; left:9px}
+.dtm-zoom {right:9px; bottom:9px; flex-direction:column}
+.dtm :is(.dtm-zoom,.dtm-tools) button {
+  border-radius:6px; display:flex; justify-content:center; align-items:center;
+  min-width:28px; height:28px; padding-inline:6px; gap:5px; font-weight:550; font-size:11px;
+}
+.dtm :is(.dtm-zoom,.dtm-tools) button:hover:enabled {background:var(--surface-3)}
+.dtm .dtm-tools button[aria-pressed=true] {background:var(--primary); color:var(--on-primary)}
+.dtm .dtm-zoom button:disabled {opacity:.4}
+.dtm-popup {bottom:9px; left:9px; width:min(235px,100% - 64px); padding:10px 24px 10px 11px; font-size:12px; flex-direction:column; align-items:start; line-height:1.35}
+.dtm-popup p {color:var(--text-2); font-size:11px}
+.dtm-close {position:absolute; top:0; right:0; padding:8px; color:var(--text-2)}
+.dtm-open,.dtm-back,.dtm-empty button {display:flex; align-items:center; gap:4px; font-size:11px; font-weight:620; padding-block:4px; color:var(--ice-strong)}
+.dtm-open:hover,.dtm-back:hover,.dtm-empty button:hover {text-decoration:underline}
+.dtm-panel {
+  grid-area:1 / 2 / -1 / 3; display:flex; flex-direction:column;
+  min-height:0; gap:9px; padding:12px 10px; font-size:12px; line-height:1.35;
+}
+.dtm-panel h4,.dtm-route strong,.dtm-route small,.dtm-stop {display:flex; align-items:center; gap:6px}
+.dtm-panel h4 {justify-content:space-between; font:650 14px/1.3 var(--font-display); padding-inline:2px}
+.dtm-panel h4 span {padding:2px 7px; border-radius:10px; font-size:11px; background:var(--surface-3); color:var(--text-2)}
+.dtm-list {min-height:0; display:flex; flex-direction:column; gap:7px; overflow:auto; scrollbar-width:thin}
+.dtm-list button:focus-visible {outline-offset:-3px}
+.dtm-list :is(.dtm-route,.dtm-stop) {text-align:left; width:100%; flex:none; border:1px solid var(--border); border-radius:9px; padding:10px}
+.dtm-list .dtm-route {display:grid; gap:6px}
+.dtm-route strong {font-weight:650; font-size:13px}
+.dtm-route i {width:10px; height:10px; border-radius:3px}
+.dtm-route strong svg,.dtm-route small span {margin-left:auto; color:var(--text-3)}
+.dtm-route>span {font-weight:530; overflow-wrap:anywhere; color:var(--text-2)}
+.dtm-list small {font-size:11px; color:var(--text-3)}
+.dtm-list .dtm-stop {border-color:transparent; padding:7px 3px}
+.dtm-stop svg {flex:none}
+.dtm-stop span {display:grid; gap:3px}
+.dtm-stop strong {font-weight:600}
+.dtm-list :is(.dtm-route,.dtm-stop):hover {background:var(--surface-2); border-color:var(--border-strong)}
+.dtm-list .dtm-stop[aria-pressed=true] {background:var(--ice-soft); border-color:var(--ice-strong)}
+.dtm-empty {padding:8px 2px}
+@container panel (min-width:850px) {
+  .dtm {gap:14px; grid-template-columns:minmax(0,1fr) min(32%,340px)}
+  .dtm-panel {padding:16px; gap:14px; font-size:13px}
+  .dtm-panel h4 {font-size:17px}
+  .dtm-list .dtm-route {padding:14px; gap:10px}
+  .dtm-route strong,.dtm-popup strong {font-size:14px}
+  .dtm-list small,.dtm-back,.dtm-open,.dtm-popup p {font-size:12px}
+  .dtm :is(.dtm-zoom,.dtm-tools) button {min-width:35px; height:35px; padding-inline:10px; font-size:13px}
+  .dtm-pin i {width:21px; height:21px}
+  .dtm-truck {width:30px; height:30px}
+}
+@container panel (max-width:545px) {
+  .dtm {min-height:462px; grid-template-columns:minmax(0,1fr); grid-template-rows:auto auto minmax(216px,1fr) auto; gap:8px}
+  .dtm-panel {grid-area:4 / 1; padding:8px; gap:6px}
+  .dtm-panel h4 {font-size:13px}
+  .dtm-list {flex-direction:row; scroll-snap-type:x proximity}
+  .dtm-list :is(.dtm-route,.dtm-stop) {width:min(76%,166px); padding:8px; gap:4px; scroll-snap-align:start}
+  .dtm-list .dtm-stop {border-color:var(--border)}
+  .dtm-panel:has(.dtm-back) h4 {display:none}
+  .dtm-back {padding-block:2px}
+  .dtm-popup {padding-block:7px}
+  .dtm-pan {touch-action:pan-y; top:30px; overflow:visible}
+  .demo-window:modal .dtm-pan {touch-action:none}
+}

@@ -1,33 +1,38 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { FilePenLine, Headset, Map as MapIcon, Ruler, Pause, Play } from "lucide-react";
 
+import { Workspace } from "@/components/demo/workspace";
+import type { Screen } from "@/components/demo/model";
+
+const screens: Screen[] = ["dispatch", "map", "contracts", "quotes"];
 const tabs = [
   {
     title: "Dispatch", Icon: Headset,
-    copy: "Check which crews are out, what’s running late and which stops still need attention.",
-    alt: "Storm dispatch board showing crews, notes and job status.",
+    copy: "Assign a driver to a callback or send a crew to follow up on a complaint.",
   },
   {
     title: "Live map", Icon: MapIcon,
-    copy: "See every route, truck and property together. Check a crew’s progress while you’re on the phone with a customer.",
-    alt: "Plow routes, vehicle locations and progress on an Ottawa street map.",
+    copy: "Choose a route, zoom in and select a stop to see its driver and job status.",
   },
   {
     title: "Contracts", Icon: FilePenLine,
-    copy: "Look up a property to see what’s covered this season, what the customer paid and who’s on the route.",
-    alt: "List of properties, services, prices and contract statuses.",
+    copy: "Search by client or address, edit a contract and see the seasonal total change.",
   },
   {
     title: "Quotes", Icon: Ruler,
-    copy: "Trace a driveway or lawn on satellite imagery and see your seasonal estimate update as you draw.",
-    alt: "A property with traced lawn and snow areas alongside its seasonal estimate.",
+    copy: "Trace a service area on the map and preview the updated quote.",
   },
 ];
 
-export function TourTabs({ panels }: { panels: ReactNode[] }) {
+export function TourTabs() {
   const [active, setActive] = useState(0);
+  const [visited, setVisited] = useState<Screen[]>(["dispatch"]);
+  function visit(n: number) {
+    setActive(n);
+    setVisited(previous => previous.includes(screens[n]) ? previous : [...previous, screens[n]]);
+  }
   const [playing, setPlaying] = useState(false);
   const [restart, setRestart] = useState(0);
   const controls = useRef<(HTMLButtonElement | null)[]>([]);
@@ -46,14 +51,14 @@ export function TourTabs({ panels }: { panels: ReactNode[] }) {
     if (!playing) return;
     const timer = window.setTimeout(() => {
       if (active === tabs.length - 1) setPlaying(false);
-      else setActive(active + 1);
+      else visit(active + 1);
     }, 6200);
     return () => window.clearTimeout(timer);
   }, [playing, active, restart]);
 
   function select(n: number) {
     setPlaying(false);
-    setActive(n);
+    visit(n);
     controls.current[n]?.focus({ preventScroll: true });
   }
   function onKeys(e: KeyboardEvent<HTMLDivElement>) {
@@ -91,13 +96,10 @@ export function TourTabs({ panels }: { panels: ReactNode[] }) {
         </div>
       </div>
       <div className="tour-example">
-        {tabs.map((item, n) => (
-          <div key={item.title} role="tabpanel" hidden={active !== n} aria-labelledby={"tour-control-" + n}
-            id={"tour-screen-" + n} className="example-frame">
-            <div role="img" aria-label={item.alt}>{panels[n]}</div>
-          </div>
-        ))}
-        <p>Snowlawna workspace · Sample data</p>
+        <Workspace active={screens[active]} visited={visited}
+          onSwitch={screen => visit(screens.indexOf(screen))}
+          onInteract={() => setPlaying(false)} />
+        <p>Interactive demo · Sample data only</p>
       </div>
     </div>
   );
