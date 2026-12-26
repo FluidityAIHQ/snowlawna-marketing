@@ -7,6 +7,7 @@ import { site } from "@/lib/site";
 import { THEME_INIT_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 import "./seasonal.css";
+import "./guides.css";
 
 const archivo = localFont({
   src: "./fonts/archivo.woff2",
@@ -27,33 +28,10 @@ const plexMono = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: {
-    default: "Snowlawna — Lawn & snow operations software",
-    template: "%s · Snowlawna",
-  },
+  title: { default: site.name, template: "%s | Snowlawna" },
   description: site.description,
   applicationName: site.name,
-  keywords: [
-    "snow removal software",
-    "lawn care software",
-    "snow plow dispatch",
-    "landscaping business software",
-    "satellite property measurement",
-    "seasonal contracts",
-  ],
-  openGraph: {
-    type: "website",
-    siteName: site.name,
-    locale: "en_CA",
-    url: "/",
-    title: "Snowlawna — Two seasons. One operation.",
-    description: site.description,
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Snowlawna — Two seasons. One operation.",
-    description: site.description,
-  },
+  robots: { "max-image-preview": "large" },
 };
 
 export const viewport: Viewport = {

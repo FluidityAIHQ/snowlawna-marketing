@@ -19,13 +19,20 @@ export function SiteFooter() {
             <Link href="/#product">Product tour</Link>
             <Link href="/#features">Features</Link>
             <Link href="/#how-it-works">How it works</Link>
-            <Link href="/#pricing">Pricing</Link>
+            <Link href="/pricing">Pricing</Link>
+          </nav>
+          <nav aria-label="Solutions">
+            <h2>Solutions</h2>
+            <Link href="/snow-removal-software">Snow removal</Link>
+            <Link href="/lawn-care-software">Lawn care</Link>
+            <Link href="/commercial-property-maintenance">Commercial sites</Link>
+            <Link href="/property-measurement">Property measurement</Link>
           </nav>
           <nav aria-label="Get started">
             <h2>Get started</h2>
             <a href={site.demoAppUrl + "/signup"}>Start free trial</a>
             <IntentLink intent="demo">Book a demo</IntentLink>
-            <a href={site.demoAppUrl}>Log in</a>
+            <a href={site.loginUrl}>Log in</a>
           </nav>
           <nav aria-label="Help and legal">
             <h2>Resources</h2>

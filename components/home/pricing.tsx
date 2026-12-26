@@ -1,29 +1,40 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Check, Minus, Plus, Truck } from "lucide-react";
 import { site } from "@/lib/site";
-import { subscription } from "@/lib/content";
+import { monthlyCost, priceSummary, subscription } from "@/lib/content";
 
-export function Pricing() {
+export function Pricing({ standalone = false }: { standalone?: boolean }) {
   const [count, setCount] = useState(3);
   const [limit, setLimit] = useState(30);
   function addLicence() {
-    if (count >= limit) setLimit(limit + 30);
+    if (count >= limit) setLimit(Math.min(limit + 30, subscription.maxLicences));
     setCount(count + 1);
   }
-  const total = subscription.workspace + subscription.license * count;
+  const total = monthlyCost(count);
   return (
     <section id="pricing" className="page-gutter cost" aria-labelledby="pricing-title">
       <div className="cost-left" data-reveal>
-        <p className="section-tag">Pricing</p>
-        <h2 className="display-title" id="pricing-title">What will your <br />fleet cost?</h2>
-        <p>Each company pays C${subscription.workspace} a month for its workspace, plus C${subscription.license} for each enrolled truck or driver.</p>
+        {standalone ? (
+          <>
+            <Link className="text-link" href="/">Snowlawna</Link>
+            <h1 className="display-title" id="pricing-title">Pricing &amp; fleet cost calculator</h1>
+          </>
+        ) : (
+          <>
+            <p className="section-tag">Pricing</p>
+            <h2 className="display-title" id="pricing-title">What will your <br />fleet cost?</h2>
+          </>
+        )}
+        <p>{priceSummary}</p>
         <ul>
           {["All features included", "14-day free trial", "No setup fee. Cancel anytime."].map(text => (
             <li key={text}><Check size={18} aria-hidden />{text}</li>
           ))}
         </ul>
+        {!standalone && <Link href="/pricing" className="text-link">Compare fleet costs <ArrowRight size={17} aria-hidden /></Link>}
       </div>
       <div className="estimate" data-reveal>
         <div className="truck-line">
@@ -31,12 +42,12 @@ export function Pricing() {
           <div className="steppers">
             <button type="button" aria-label="Remove a licence" disabled={count === 1} onClick={() => setCount(count - 1)}><Minus size={18} /></button>
             <strong aria-hidden>{count}</strong>
-            <button type="button" aria-label="Add a licence" onClick={addLicence}><Plus size={18} /></button>
+            <button type="button" aria-label="Add a licence" disabled={count >= subscription.maxLicences} onClick={addLicence}><Plus size={18} /></button>
           </div>
         </div>
         <input type="range" min="1" max={limit} step="1" id="trucks" value={count} onChange={e => setCount(e.target.valueAsNumber)} />
         <div className="cost-details">
-          <div>Company workspace <span>C${subscription.workspace}</span></div>
+          <div>Workspace <span>C${subscription.workspace}</span></div>
           <div>{count} {count === 1 ? "licence" : "licences"} × C${subscription.license} <span>C${subscription.license * count}</span></div>
         </div>
         <div className="cost-total">

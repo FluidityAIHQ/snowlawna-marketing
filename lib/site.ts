@@ -8,8 +8,9 @@ export const site = {
   name: "Snowlawna",
   tagline: "Two seasons. One operation.",
   description:
-    "Lawn and snow operations software. Dispatch crews, measure properties from satellite imagery, send seasonal quotes and manage contracts under your own brand.",
+    "Snowlawna helps snow removal and lawn care crews measure properties, send seasonal quotes, manage contracts and dispatch trucks. Try it free for 14 days.",
   url: configuredUrl.replace(/\/+$/, ""),
+  loginUrl: "https://app.snowlawna.com/login",
   demoAppUrl: "https://app.snowlawna.com",
   // Optional. When set, the contact page lists it and failed form posts offer a mailto: fallback.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "team@fluidityai.com",

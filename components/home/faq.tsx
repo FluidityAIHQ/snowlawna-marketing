@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { faqs } from "@/lib/content";
 
-export function Faq() {
+export function Faq({ questions = faqs }: { questions?: readonly { question: string; answer: string }[] }) {
   return (
     <section id="faq" aria-labelledby="faq-title" className="page-gutter questions">
       <div data-reveal>
@@ -11,7 +11,7 @@ export function Faq() {
         <Link className="text-link" href="/contact">Ask us a question <ArrowUpRight size={17} aria-hidden /></Link>
       </div>
       <div data-reveal>
-        {faqs.map(({ question, answer }) => (
+        {questions.map(({ question, answer }) => (
           <details key={question} className="faq-item">
             <summary>{question}<Plus aria-hidden size={21} /></summary>
             <p>{answer}</p>

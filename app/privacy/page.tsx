@@ -1,17 +1,15 @@
-import type { Metadata } from "next";
+import { SearchData } from "@/components/search-data";
+import { privacy, pageMetadata } from "@/lib/search";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Privacy policy",
-  description: "How Snowlawna handles the information you share through this website.",
-  alternates: { canonical: "/privacy" },
-};
+export const metadata = pageMetadata(privacy);
 
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy" updated="October 19, 2026">
+      <SearchData page={privacy} />
       <p>
         This policy explains how 17673108 Canada Inc., 28 Pretoria Avenue, Ottawa ON K1S 1W7, Canada
         (&ldquo;Snowlawna&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) handles information collected through this website.

@@ -1,4 +1,5 @@
-import { MoveHorizontal } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight, MoveHorizontal } from "lucide-react";
 import { SeasonSplit } from "./season-split";
 
 const steps = [
@@ -21,6 +22,7 @@ export function Workflow() {
             </li>
           ))}
         </ol>
+        <Link className="text-link" href="/property-measurement">See a measured quote <ArrowUpRight size={17} aria-hidden /></Link>
       </div>
       <figure data-reveal>
         <SeasonSplit />

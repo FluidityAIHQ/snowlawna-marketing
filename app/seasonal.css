@@ -255,6 +255,7 @@
 .process-copy {grid-area:1/2}
 .process-copy .display-title {font-size:3.65rem}
 .process-copy ol {counter-reset:steps; margin-top:2.6rem; display:grid; gap:1.6rem; max-width:31rem}
+.process-copy .text-link {margin-top:1.4rem}
 .process-copy li {counter-increment:steps; position:relative; padding-left:3.35rem}
 .process-copy li::before {content:"0" counter(steps); color:var(--frost); font:500 .86rem var(--mono); position:absolute; left:0; top:.3rem}
 .process-copy h3 {font-weight:560; font-size:1.28rem; line-height:1.28}
@@ -277,6 +278,7 @@
 [aria-pressed=true] .service-name svg {display:none}
 .service-copy {max-width:27rem; margin-top:.95rem; line-height:1.5; font-size:1.05rem}
 [aria-pressed=false] .service-copy {display:none}
+.service-links {display:flex; flex-wrap:wrap; gap:.4rem 2rem; margin-top:1.3rem; border-bottom:1px solid var(--theme-line); padding-bottom:1.4rem}
 .brand-row {display:flex; justify-content:space-between; align-items:center; gap:2.5rem; margin-top:2.85rem}
 .brand-row h3 {font-size:1.5rem; font-weight:600; line-height:1.15}
 .brand-row p {color:var(--theme-fg-2); line-height:1.5; max-width:29rem; font-size:1.05rem}
@@ -291,6 +293,8 @@ html:has(.brand-example[open]) {overflow:hidden}
 /* Estimate, FAQ and demo request. */
 .cost,.questions {grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr)}
 .cost-left>p:not(.section-tag), .invitation>div>p:not(.section-tag) {max-width:26rem; font-size:1.19rem; line-height:1.6; margin-block:1.55rem 2rem; color:var(--theme-fg-2)}
+.cost-left .text-link {margin-top:1.4rem}
+.cost-left a + h1 {margin-top:.8rem}
 .cost-left li, .truck-line label, .steppers, .steppers button, .cost-total {display:flex; gap:.8rem; align-items:center}
 .cost-left li {font-size:1.05rem; font-weight:500; margin-top:.7rem}
 .cost-left li svg {color:var(--theme-spruce)}
@@ -306,7 +310,7 @@ html:has(.brand-example[open]) {overflow:hidden}
 .cost-details {font-size:1.015rem; color:var(--theme-fg-2); padding-bottom:1.35rem; border-bottom:1px solid var(--theme-line)}
 .cost-details div+div {margin-top:.5rem}
 .cost-details span {font-weight:530}
-.cost-total {gap:1.25rem; margin-block:1.65rem}
+.cost-total {gap:.6rem 1.25rem; margin-block:1.65rem; flex-wrap:wrap}
 .cost-total span {color:var(--theme-fg-3); font-size:.94rem; line-height:1.25}
 .cost-total output {font-size:3.55rem; line-height:1; font-weight:650}
 .estimate .action {width:100%; color:var(--theme-canvas); background:var(--theme-primary)}
@@ -330,7 +334,7 @@ html:has(.brand-example[open]) {overflow:hidden}
 .invitation .display-title {font-size:5.15rem}
 .invitation>div>p:not(.section-tag) {color:var(--paper); max-width:25rem; margin-bottom:1.2rem}
 .outro {background:var(--deep); color:var(--muted-ice); font-size:.97rem}
-.outro-top {display:grid; grid-template-columns:2fr 1fr 1fr 1fr auto; gap:2.5rem; padding-block:5rem}
+.outro-top {display:grid; grid-template-columns:1.6fr 1fr 1.2fr 1fr 1fr auto; gap:2rem; padding-block:5rem}
 .outro-brand {margin-top:-.75rem}
 .outro-brand p {max-width:15rem; margin-top:.75rem}
 .outro nav {display:flex; flex-direction:column; align-items:start; gap:.6rem}
@@ -402,9 +406,9 @@ html:has(.brand-example[open]) {overflow:hidden}
   .invitation>div:first-of-type {padding-top:0}
   .cost .display-title br, .invitation .display-title br, .questions .display-title br {display:none}
   .cost-left>p:not(.section-tag), .invitation>div>p:not(.section-tag) {max-width:34rem}
-  .outro-top {grid-template-columns:1fr 1fr 1fr; gap:2.5rem}
-  .outro-brand {grid-column:1/3}
-  .to-top {grid-area:1/3; justify-self:end}
+  .outro-top {grid-template-columns:repeat(4,1fr); gap:1.5rem}
+  .outro-brand {grid-column:1/4}
+  .to-top {grid-area:1/4; justify-self:end}
 }
 @media (max-width:40rem) {
   .display-title, .process-copy .display-title, .invitation .display-title {font-size:2.65rem}
@@ -421,7 +425,8 @@ html:has(.brand-example[open]) {overflow:hidden}
   .tour-example>p,.property-strip figcaption {font-size:.66rem}
   .tour-example .workspace-screen {height:24rem}
   .process-copy ol {gap:1.35rem; margin-top:2rem}
-  .process-copy li {padding-left:2.4rem}
+  .process-copy .text-link {margin-top:1.4rem}
+.process-copy li {padding-left:2.4rem}
   .process-copy h3 {font-size:1.15rem}
   .process-copy li p {font-size:.98rem}
   .work-scenes {height:39rem; margin-top:2rem}
@@ -430,6 +435,7 @@ html:has(.brand-example[open]) {overflow:hidden}
   .service-name {font-size:1.32rem}
   [aria-pressed=true] .service-name {font-size:1.65rem}
   .service-copy {font-size:.96rem}
+  .service-links {flex-direction:column; align-items:start}
   .brand-row {display:flex; gap:.8rem; align-items:start; flex-direction:column; margin-top:2.2rem}
   .brand-row h3 {font-size:1.35rem}
   .brand-row p {font-size:1rem}
@@ -445,7 +451,7 @@ html:has(.brand-example[open]) {overflow:hidden}
   .steppers strong {min-width:1.9rem; font-size:1.15rem}
   .cost-total output {font-size:2.75rem}
   .cost-total span {font-size:.81rem}
-  .cost-total {gap:.95rem}
+  .cost-total {gap:.6rem .95rem}
   .faq-item summary {font-size:1.07rem; line-height:1.4; padding-block:1.3rem}
   .faq-item p {font-size:1rem; padding-bottom:1.3rem}
   .fee-info summary {font-size:.9rem; padding:1.2rem 0 0}

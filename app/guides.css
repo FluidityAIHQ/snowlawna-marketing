@@ -1,0 +1,59 @@
+/* Product guides and fleet pricing share the homepage's palette and type. */
+.guide-intro,.guide-steps,.guide-example {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center; gap:7%; padding-block:calc(var(--space) * .85);
+}
+.guide-intro,.pricing-page .cost {padding-top:calc(var(--mast-height) + var(--space) * .65)}
+.guide-intro nav,.guide-actions,.guide-next,.guide-next a {display:flex; align-items:center; gap:.8rem}
+.guide-intro nav,.guide-next span, .guide-intro figcaption {font:500 .82rem/1.5 var(--mono); color:var(--theme-fg-3)}
+.guide-intro nav {margin-bottom:1.9rem; gap:.45rem}
+.guide-intro nav a:hover,.guide-next a:hover,.guide-example p a {text-decoration:underline; text-underline-offset:.2em}
+.guide-intro h1,.pricing-page h1 {text-wrap:balance; overflow-wrap:anywhere}
+.guide-intro p,.guide-example p:not(.section-tag) {font-size:1.16rem; margin-top:1.6rem; line-height:1.6; color:var(--theme-fg-2); max-width:50ch}
+.guide-actions {margin-top:2rem; gap:1.5rem; flex-wrap:wrap}
+.guide-actions .action {background:var(--night); color:var(--paper)}
+[data-theme=dark] .guide-actions .action,.guide-actions .action:hover {background:var(--frost); color:var(--night)}
+.guide-photo {position:relative; overflow:hidden; aspect-ratio:1.16; border-radius:1rem; background:var(--theme-surface-2)}
+.guide-photo img {object-fit:cover}
+.guide-intro figcaption {text-align:center; margin-top:1.2rem}
+.guide-steps {align-items:start; background:var(--night); color:var(--paper)}
+.guide-steps .section-tag {color:var(--frost)}
+.guide-steps .display-title,.guide-example .display-title {font-size:3rem}
+.guide-steps ol {counter-reset:workflow}
+.guide-steps li {position:relative; padding-left:3.2rem; counter-increment:workflow}
+.guide-steps li::before {content:"0" counter(workflow); position:absolute; left:0; top:.2rem; color:var(--frost); font:500 .92rem var(--mono)}
+.guide-steps li+li {margin-top:2rem}
+.guide-steps h3 {font-weight:590; font-size:1.36rem; line-height:1.24}
+.guide-steps li p {color:var(--muted-ice); margin-top:.6rem; font-size:1.04rem; line-height:1.6; max-width:56ch}
+.guide-example {background:var(--theme-surface-2)}
+.guide-example a.text-link {margin-top:1.2rem}
+.guide-example table {width:100%; font-variant-numeric:tabular-nums; text-align:right}
+.guide-example caption {text-align:left; margin-bottom:1rem; font-size:1.25rem; font-weight:580; line-height:1.3}
+.guide-example :is(th,td) {padding:.9rem 0; border-bottom:1px solid var(--theme-line-strong)}
+.guide-example th {font-weight:550}
+.guide-example :is(th,td):first-child {text-align:left}
+.guide-example :is(small,thead) {color:var(--theme-fg-2); font-size:.9rem}
+.guide-example small {display:block; margin-top:.25rem}
+.guide-example :is(td:last-child,tfoot) {font-weight:630}
+.guide-next {justify-content:space-between; padding-block:2.5rem; gap:1.2rem}
+.guide-next a {font-size:1.35rem; font-weight:570; line-height:1.25}
+.guide-next svg {flex-shrink:0}
+@media (max-width:74rem) {
+  .guide-steps .display-title,.guide-example .display-title {font-size:2.55rem}
+}
+@media (max-width:59.99rem) {
+  .guide-intro,.guide-steps,.guide-example {grid-template-columns:minmax(0,1fr); gap:2.6rem; padding-inline:max(var(--side), (100% - 43rem)/2)}
+  .guide-photo {aspect-ratio:1.5}
+  .guide-next {align-items:start; flex-direction:column}
+}
+@media (max-width:40rem) {
+  .guide-intro nav {font-size:.75rem; margin-bottom:1.3rem}
+  .guide-intro p,.guide-example p:not(.section-tag) {font-size:1.04rem; margin-top:1.1rem}
+  .guide-actions {gap:.75rem 1.3rem}
+  .guide-actions .action {min-height:3rem; padding-inline:1.2rem}
+  .guide-steps .display-title,.guide-example .display-title {font-size:2.1rem}
+  .guide-steps li {padding-left:2.1rem}
+  .guide-steps h3 {font-size:1.17rem}
+  .guide-steps li p {font-size:1rem}
+  .guide-example :is(th,td) {font-size:.93rem}
+}

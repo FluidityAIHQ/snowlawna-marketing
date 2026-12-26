@@ -41,10 +41,12 @@ Archivo and IBM Plex Mono load from app/fonts. The local build includes the font
 
 With the Vercel CLI instead: `npx vercel` for a preview, `npx vercel --prod` for production.
 
-When you add a custom domain, set `NEXT_PUBLIC_SITE_URL` to it (e.g. `https://www.snowlawna.com`) so
-canonical URLs, Open Graph images, `robots.txt` and `sitemap.xml` use that domain. Without it, the
-site uses Vercel's production domain (`VERCEL_PROJECT_PRODUCTION_URL`), or `http://localhost:3000`
-locally.
+Set `NEXT_PUBLIC_SITE_URL=https://snowlawna.com` for production. Both domains serve the
+same English pages. Vercel routes Canadian visits to .ca and US visits to .com.
+Every public page identifies the preferred .com URL and its regional alternatives.
+Use `npm run check:search -- https://snowlawna.ca` in Canada, or the .com host in the US.
+For local checks build and start with that same environment variable and pass the local origin.
+The test checks anonymous HTML without executing client scripts.
 
 ### Environment variables
 

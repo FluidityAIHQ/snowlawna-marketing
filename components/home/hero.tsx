@@ -34,7 +34,7 @@ export function Hero() {
           <Image unoptimized src="/hero/winter.webp" fill preload alt="" />
         </div>
         <div className="scene summer">
-          <Image unoptimized src="/hero/summer.webp" fill loading="eager" alt="" />
+          <Image unoptimized src="/hero/summer.webp" fill loading="eager" fetchPriority="low" alt="" />
         </div>
         <Weather />
       </div>
@@ -42,10 +42,10 @@ export function Hero() {
         <div className="hero-copy">
           <div className="season-kicker anim-rise">
             {summer ? <Sun size={19} aria-hidden /> : <Snowflake size={20} aria-hidden />}
-            Snow &amp; lawn software
+            Snow removal &amp; lawn care software
           </div>
           <h1 id="hero-title"><span>Two seasons.</span>{" "}<span>One operation.</span></h1>
-          <p>Quote properties, dispatch crews and track every job in one place, from the first snowfall to the last cut.</p>
+          <p>Use Snowlawna to measure properties, send seasonal quotes and dispatch crews, from the first snowfall to the last cut.</p>
           <div className="hero-actions">
             <a href={site.demoAppUrl + "/signup"} className="action main-trial">Start free trial <ArrowRight size={19} aria-hidden /></a>
             <a className="action product-play" href="#product" onClick={() => window.dispatchEvent(new Event("snowlawna:tour"))}>

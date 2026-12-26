@@ -1,21 +1,22 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowUpRight, Building2, Leaf, Plus, Snowflake, X } from "lucide-react";
 import { BrandingSwitcher } from "./branding-switcher";
 
 const work = [
   {
-    job: "Lawn care", photo: "/audiences/lawn-landscaping.webp", Icon: Leaf,
+    job: "Lawn care", href: "/lawn-care-software", photo: "/audiences/lawn-landscaping.webp", Icon: Leaf,
     copy: "Trace each lawn, price the season and send a printable estimate. Keep the agreed service with the client’s property record.",
   },
   {
-    job: "Snow removal", photo: "/features/dispatch.webp", Icon: Snowflake,
+    job: "Snow removal", href: "/snow-removal-software", photo: "/features/dispatch.webp", Icon: Snowflake,
     copy: "Check the weather, dispatch plows and follow the storm route on a full-screen map. See which driveways still need a pass.",
   },
   {
-    job: "Commercial sites", photo: "/audiences/commercial-seasons.webp", Icon: Building2,
+    job: "Commercial sites", href: "/commercial-property-maintenance", photo: "/audiences/commercial-seasons.webp", Icon: Building2,
     copy: "Keep the contract, service notes and dispatch status for every site together. Export contract lists and summaries as CSV or text.",
   },
 ];
@@ -40,6 +41,11 @@ export function FeatureGrid() {
           </button>
         ))}
       </div>
+      <nav aria-label="Explore solutions" className="service-links">
+        {work.map(({ job, href }) => (
+          <Link key={href} className="text-link" href={href}>{job} <ArrowUpRight size={16} aria-hidden /></Link>
+        ))}
+      </nav>
       <div className="brand-row" id="branding" data-anchor>
         <h3>Your name on every quote.</h3>
         <p>Use your logo, colours and tagline on quotes, maps and your sign-in page.</p>

@@ -1,17 +1,15 @@
-import type { Metadata } from "next";
+import { SearchData } from "@/components/search-data";
+import { terms, pageMetadata } from "@/lib/search";
 import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Terms of use",
-  description: "The terms that apply when you use the Snowlawna website.",
-  alternates: { canonical: "/terms" },
-};
+export const metadata = pageMetadata(terms);
 
 export default function TermsPage() {
   return (
     <LegalPage title="Terms of use" updated="October 19, 2026">
+      <SearchData page={terms} />
       <p>
         These terms apply to the website operated by 17673108 Canada Inc., 28 Pretoria Avenue, Ottawa ON K1S 1W7,
         Canada (&ldquo;Snowlawna&rdquo;, &ldquo;we&rdquo;). By using the website, you agree to them. Use of the app

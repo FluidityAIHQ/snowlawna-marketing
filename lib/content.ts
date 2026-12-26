@@ -32,9 +32,19 @@ export const testimonials = {
   ],
 } as const;
 
-export const subscription = { workspace: 99, license: 29 } as const;
+export const subscription = { workspace: 99, license: 29, maxLicences: 500 } as const;
+
+export function monthlyCost(licences: number) {
+  return subscription.workspace + subscription.license * licences;
+}
+
+export const priceSummary = `Snowlawna costs C$${subscription.workspace} per workspace plus C$${subscription.license} per enrolled truck or driver each month. With one licence, the total is C$${monthlyCost(1)} per month before tax.`;
 
 export const faqs = [
+  {
+    question: "What is Snowlawna?",
+    answer: "Snowlawna is software for snow removal and lawn care companies. The office can measure a property, send a quote and dispatch a crew. Drivers can see their stops, add notes and record completed work.",
+  },
   {
     question: "Can I use Snowlawna for just one season?",
     answer: "Yes. Choose snow removal, lawn care or both for each contract. Your client list, maps and dispatch board stay in the same workspace year-round.",
@@ -60,11 +70,15 @@ export const faqs = [
     answer: "You can check jobs and routes from a mobile browser. Contact us for the current availability of the companion apps.",
   },
   {
+    question: "Can my crew use Snowlawna in French?",
+    answer: "Yes. The app supports English and Canadian French. You can also work in metric or imperial units when measuring properties.",
+  },
+  {
     question: "Can I try it before booking a demo?",
     answer: "Yes. Start a 14-day trial with your own properties and crews. Sign in with an email code or passkey.",
   },
   {
-    question: "How does monthly billing work?",
-    answer: `Each workspace costs C$${subscription.workspace} a month plus C$${subscription.license} per enrolled truck or driver, before tax. There’s no setup fee and you can cancel anytime. For each successful CAD customer payment, Snowlawna deducts C$0.10 from your proceeds. Stripe processing fees also apply.`,
+    question: "How much does Snowlawna cost?",
+    answer: `${priceSummary} There’s no setup fee and you can cancel anytime. For each successful CAD customer payment, Snowlawna deducts C$0.10 from your proceeds. Stripe processing fees also apply.`,
   },
 ] as const;

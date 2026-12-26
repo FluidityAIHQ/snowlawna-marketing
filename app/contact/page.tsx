@@ -1,15 +1,12 @@
-import type { Metadata } from "next";
+import { SearchData } from "@/components/search-data";
+import { contact, pageMetadata } from "@/lib/search";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { LeadForm } from "@/components/lead-form";
 import { isLeadIntent } from "@/lib/lead-schema";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "Book a Snowlawna demo or ask the team a question.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata = pageMetadata(contact);
 
 const NOTICES: Record<string, string> = {
   storage: "We couldn't save your request. Please try again shortly.",
@@ -24,6 +21,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contact"
 
   return (
     <section aria-labelledby="contact-title" className="sl-contact wrap">
+      <SearchData page={contact} />
       <div className="sl-contact-copy anim-rise">
         <p className="eyebrow">Contact</p>
         <h1 id="contact-title" className="sl-page-title">

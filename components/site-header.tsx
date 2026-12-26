@@ -106,7 +106,7 @@ export function SiteHeader() {
         <Signature onClick={close} />
         <nav aria-label="Main" className="mast-links">{nav}</nav>
         <div className="mast-actions">
-          <a className="log-in" href={site.demoAppUrl}>Log in</a>
+          <a className="log-in" href={site.loginUrl}>Log in</a>
           <IntentLink intent="demo" onNavigate={close} className="action mast-demo">
             Book a demo <ArrowUpRight size={17} aria-hidden />
           </IntentLink>
@@ -119,7 +119,7 @@ export function SiteHeader() {
       <div id={menuId} hidden={!open} className="mobile-panel">
         <nav aria-label="Mobile" className="page-gutter">
           {nav}
-          <a href={site.demoAppUrl} onClick={close}>Log in <ArrowUpRight size={26} aria-hidden /></a>
+          <a href={site.loginUrl} onClick={close}>Log in <ArrowUpRight size={26} aria-hidden /></a>
           <a href={site.demoAppUrl + "/signup"} onClick={close}>Start free trial <ArrowUpRight size={26} aria-hidden /></a>
         </nav>
       </div>

@@ -1,4 +1,6 @@
-import type { Metadata } from "next";
+import { SearchData } from "@/components/search-data";
+import { faqs } from "@/lib/content";
+import { home, pageMetadata } from "@/lib/search";
 import { Faq } from "@/components/home/faq";
 import { FeatureGrid } from "@/components/home/feature-grid";
 import { GetStarted } from "@/components/home/get-started";
@@ -6,29 +8,13 @@ import { Hero } from "@/components/home/hero";
 import { Pricing } from "@/components/home/pricing";
 import { ProductTour } from "@/components/home/product-tour";
 import { Workflow } from "@/components/home/workflow";
-import { site } from "@/lib/site";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  name: site.name,
-  applicationCategory: "BusinessApplication",
-  operatingSystem: "Web",
-  description: site.description,
-  url: site.url,
-};
+export const metadata = pageMetadata(home);
 
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      <SearchData page={home} questions={faqs} />
       <Hero />
       <ProductTour />
       <Workflow />
