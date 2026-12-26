@@ -1,6 +1,8 @@
 // The "Seasonal Switch" mark from the product (see snowlawna LOGO.md), recoloured for charcoal:
 // snow ridge, ice sweep and a spruce lawn blade. Geometry must stay in sync with public/brand/*.svg.
 
+import { useId } from "react";
+
 const RIDGE = "M48 13H29c-10 0-16 6-16 14 0 5 3 8 9 10l13-8-7-2c-2-.5-3-1-3-2 0-2 2-2 4-2h12Z";
 const SWEEP = "M16 51h19c10 0 16-6 16-13 0-5-3-8-9-10l-13 8 7 2c2 .5 3 1 3 2 0 2-2 2-4 2H23Z";
 const BLADE = "m16 51 7-9h16l-14 9Z";
@@ -24,6 +26,41 @@ function Glyph() {
       <path fill="#a1a1aa" d={SWEEP} />
       <path fill="#52c882" d={BLADE} />
     </>
+  );
+}
+
+// Draw through the original filled shapes. The masks follow the centre of each
+// sweep, then open fully to keep the small final silhouette pixel-identical.
+const tracks = [
+  "M53 18H29C22 18 19 21 19 26C19 31 23 33 28 31L39 28",
+  "M26 34.7L37 32.8C42 31.6 45 35 45 39C45 44 41 46.5 35 46.5H11",
+];
+
+export function SignatureMark() {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden>
+      <defs>
+        {tracks.map((d, i) => (
+          <mask key={d} id={id + "-" + i} maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64">
+            <path className={i ? "trace-ice" : "trace-snow"} d={d} stroke="white" strokeWidth="14" pathLength="1" />
+            <rect className="trace-finish" fill="white" width="64" height="64" />
+          </mask>
+        ))}
+      </defs>
+      <g className="snow-ridge">
+        <path d={RIDGE} fill="#fafafa" mask={`url(#${id}-0)`} />
+      </g>
+      <g className="ice-sweep">
+        <path d={SWEEP} fill="#69cfe9" mask={`url(#${id}-1)`} />
+        <path className="lawn-blade" d={BLADE} fill="#2aaa6f" />
+      </g>
+      <g className="snow-spray" fill="#fff" opacity="0">
+        <circle cx="14" cy="17" r="1.6" />
+        <circle cx="21" cy="12" r="1.2" />
+        <circle cx="12" cy="23" r="1" />
+      </g>
+    </svg>
   );
 }
 

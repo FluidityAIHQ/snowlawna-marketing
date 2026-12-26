@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="outro">
       <div className="page-gutter">
         <div className="outro-top">
-          <div className="outro-brand">
+          <div className="outro-brand" data-reveal>
             <Signature />
             <p>Software for snow removal and lawn care crews.</p>
           </div>
